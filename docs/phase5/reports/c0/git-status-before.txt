@@ -1,0 +1,7 @@
+# HEAD: 5a536a8 (5a536a8d68bf83f1288cf3fb907ded5789299085)
+## main...origin/main
+ M CLAUDE.md
+ M docs/phase5/CRT_STAGE_PROMPT.md
+?? docs/phase5/RUNBOOK.md
+?? docs/phase5/prompts/
+?? docs/phase5/reports/

@@ -1,0 +1,56 @@
+--- docs/phase5/reports/c0/hashes-before.txt	2026-11-28 16:11:56.181004215 +0700
++++ docs/phase5/reports/c0/hashes-after.txt	2026-11-28 16:18:17.946037033 +0700
+@@ -1,7 +1,7 @@
+ 77209b8d520b2307e84ed90ffd435557c7ee3c79ab69faf3ce3a54f911ebeac0  .github/workflows/ci.yml
+ 5729a3ed02d8b2db76fdf71beef8e6a7885ad5ace578366b7f2ed389acc8de7e  .github/workflows/context-snapshot.yml
+ 83985d3af09b091f39ebfb99ce046d5f4cc069934cf120e3a29478ca89d46c11  AGENTS.md
+-1d7e52435320f0370df1a5cd08758043ab6c53076b113e9cb0e71e870525d994  CLAUDE.md
++37c7c3fb861bedfcc2fbd177d1baafd477444267e027e47fe8333b323603a0a7  CLAUDE.md
+ a33fc2365e4a72c4cd7df5641ca3f9caba19c4a45899a4baa63ade92157f3ba7  README.md
+ 9d672a0e423ece07a1afd3c297d7dcdaddd16e9fccf0ae50151c23ea079c11ee  apps/admin/assets/admin.css
+ 6bfe7907555b00e7b93614f357efc22e8ebb32a711cffaef32ecb31b4115949e  apps/admin/assets/api.mjs
+@@ -149,12 +149,13 @@
+ 17c421bd3c5a0bfdc0b47bc090c972db25956105deb4b65a777f494e152aeb67  apps/web/shared/base.css
+ a7ff7a0ee829c427e7d77e216ccfcf3ef0b6041a2af46611223de501d00ee31f  apps/web/shared/core.js
+ 96967e69ed7bf028fe462b693982144910caf643b9365f0e2283e3cbffc2a51e  apps/web/shared/dialogs.js
+-838d3b81fef3f0fce55c4841a76520bf420b206c627195ef857cdccfa7e61fbe  docs/PROJECT_CONTEXT.md
+-e00bdf383f08ea9386f2ce94083583a49064ad6b9b158719b1da9b8c118155b7  docs/acceptance-matrix.md
++0e4a52913abd934008a3b2466ea056ecb24bfe3accb9cf76060f926520a103c9  docs/PROJECT_CONTEXT.md
++47ce3b4f0aa2a1d40f181b636830f67b9d8464fdd6701d1f1bdb2775f57155ef  docs/acceptance-matrix.md
+ 37b33152746ffe07be95b4fe9567b30c472219b09592a4dda839fef6360f3c59  docs/agents/ANTIGRAVITY_OPERATING_RULES.md
+ b9c1da9ee965da0abb6f34fde91bf8f3613ef4ddcb40ee78158242f35b1acdde  docs/architecture/ADR-0002-phase2-shared-foundation.md
+ 29ccc56b0cb2e989c1e92744d0ec02998b029d0eed2defc38d2529f383622c20  docs/architecture/ADR-0003-mdl.md
+ 51d23ae2ee669e2c23ac4829263a3d50ff3b6f34a9352a10627b641c1bd069b8  docs/architecture/ADR-0004-qta.md
++abc6650a8127ce5ff7b195964ddce9dbd575bcb4f84888777d8e3bc402b097f2  docs/architecture/ADR-0005-crt.md
+ 72cf184029409b10a47c6815ecd41b94a02d3a5b1419af0108705f4c7339a207  docs/architecture/BLUEPRINT_v1.md
+ 04e658f8a263aaadb9ffc6aa72690a9d3bbad54a7564fa75ee3746e24cae88cd  docs/architecture/FRONTEND_AUDIT.md
+ 68b51f47eca3ccca9f97481d4ce67aff9d642355a4609946c668ce5ce4873f7d  docs/decisions/ADR-0001-phase0-phase1.md
+@@ -250,8 +251,11 @@
+ fd34ee1f694397e541be479dff68527a4223af0514083934445bdb0886ba80b8  docs/phase4/reports/q6/hashes-after.txt
+ 59db176980099777f493da44085c9bcd33ea367b318928b152500ba806112456  docs/phase4/reports/q6/hashes-before.txt
+ e9abb5e06d80a49a928ab1bb39aed5d20d356cce478a02f370d9756ba168fb24  docs/phase4/reports/q6/mutation-proof.log
+-e5277ef7f93837ca3935af49a6ed9de153a855b7ec4d568b1430575fe6172cb4  docs/phase5/AGENT_LOG.md
+-4d56c40978d52e1f00e04ca57974cdbe5ce9c27cdb9ded23e76590de96845983  docs/phase5/CRT_IMPLEMENTATION_PLAN.md
++808ddfc042e4a4591b7b7759861e11cccbe8903b9c9380a182b1e71847487851  docs/phase5/AGENT_LOG.md
++31b00d484a982ec9f80812daf326d6f3d2f360997b135b21175f0fee69db97a0  docs/phase5/CRT_ARCHITECTURE_AND_DECISIONS.md
++ea3cf0089e25d182d4f0f3113a3959f79d9c0367a8c38ae1544d454973bf1751  docs/phase5/CRT_IMPLEMENTATION_PLAN.md
++fb109efeda54c5acad747b659088d6f9dfda01c47154a2255962b882a5c86b5f  docs/phase5/CRT_OPEN_DECISIONS.md
++3a0d483d66b0295c654009471656f449b4e038dae77138086a298be5c5d1fe3f  docs/phase5/CRT_REQUIREMENTS_TRACEABILITY.md
+ 01c106fffb1026f41e26cc3e7e4158d94e0bda2844f68832701f6149d95919bb  docs/phase5/CRT_STAGE_PROMPT.md
+ ed912aa1a93d2d209dd5afe301060d1d010512e34a59daf4d979436a8edbac21  docs/phase5/RUNBOOK.md
+ 75e188252a26998a7e032bd5d1eaee18be7b7292f5b6b79649b5b3076863edc2  docs/phase5/prompts/01_C0_design.md
+@@ -260,6 +264,14 @@
+ 98a51f447767c0026405f63299ff54dd04d3f02e1f8da7ecd8ddd7fb93b5fdf2  docs/phase5/prompts/04_C3_balances_qta.md
+ 5bba6da43e41a3c1bf7e9e48529027e9b9e693254d6443163a0213ea61e19548  docs/phase5/prompts/05_C4_api.md
+ ce1b5db2aed81532eb899894cf55b77ee06d37a60e84c0115e5f2abb4a0632ce  docs/phase5/prompts/06_C5_C6_ui_and_handoff.md
++1640a4f94700813e47a51d62586a2223f2af5cc170e26dae06da6cb3efa5dd2e  docs/phase5/reports/CRT_C0_REPORT.md
++2897af2a8b5089415f7adb4205e386ae2bcdf1b8f60142cc60dc35c48809ce3f  docs/phase5/reports/c0/baseline-gate.log
++a58e8ba4515a3c030c9e6e81386f8625ed76e19a22c9b9af80d904aeb3f94b9c  docs/phase5/reports/c0/final-gate.log
++0d1ab931a38e0e877e1e00ea2deb00d4aa9e74ab33db664a0e51e31e42adbf0b  docs/phase5/reports/c0/focused-tests.log
++e656f74cc6363c517b72136b7067bf80995292762003765c6830f459f5d9e096  docs/phase5/reports/c0/git-status-after.txt
++c8c4854484e445240d816cebffedf800142148a145d10d9760b1ef6ed6aa4725  docs/phase5/reports/c0/git-status-before.txt
++7d10bd9851f0232b7f5642ec68cbcec320a26adbcd5abf1a4431d69f11449292  docs/phase5/reports/c0/hashes-before.txt
++1d4838b7c88a740db97660b843a115936b240a695ab3b875f530bbbba6861b15  docs/phase5/reports/c0/mutation-proof.log
+ 16ad51339b7e2a815cdbdb049480c359f0946500f046b1ee125f51ba90672114  docs/prototype/IMPLEMENTATION_STATUS.md
+ 1ceaba4297839c31e718d66501d1f3b1f67fb9eb7e48a6a99ecb08a11e454fa4  docs/prototype/MANUAL_TESTS.md
+ 5eb2a610858828692b7d2cc2c826a879f8368e7bd215624e154ae87d49e9becd  docs/prototype/README_ORIGINAL.md

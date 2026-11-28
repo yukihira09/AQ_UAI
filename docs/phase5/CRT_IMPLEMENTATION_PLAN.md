@@ -1,6 +1,6 @@
 # Phase 5 — CRT (Cấp / Thu hồi Hạn mức) implementation plan
 
-**Status (2026-11-27):** plan, written by the reviewer (Claude Code). Nothing in Phase 5 is implemented. Each stage needs explicit PO authorization (see [operating rules](../agents/ANTIGRAVITY_OPERATING_RULES.md) R1).
+**Status (2026-11-28, C0):** Stage **C0** (design documents, `PD-C1..PD-C10` open decisions register, traceability matrix, and `ADR-0005` *Proposed*) is complete and awaiting PO confirmation of `PD-C1..PD-C10` (plus reviewer check). **No CRT code, migration, test, or UI asset is implemented yet.** Stage C1+ requires explicit PO confirmation of `PD-C1..PD-C10` and stage authorization (see [operating rules](../agents/ANTIGRAVITY_OPERATING_RULES.md) R1).
 **FRD:** [AQ-FRD-UAI-CRT-001](../frd/AQ-FRD-UAI-CRT-001.md): 9 Must FRs (001, 002, 010, 011, 012, 013, 020, 021, 022, 030, 040), 1 Should (031), RULE-CRT-01..05.
 **Builds on:**
 - QTA Phase 4: [handoff](../phase4/qta-handoff.md) §8 "Notes for Phase 5", [architecture](../phase4/QTA_ARCHITECTURE_AND_DECISIONS.md), PD-Q1 (one unit, "đơn vị hạn mức"), lock namespaces 52000–52003.
@@ -216,3 +216,13 @@ Each stage lists: scope, allowlist, tests, mutation proofs and exit criteria. Th
 | C5 + C6 | UI + closure | **Required** before Phase 5 is called technically complete |
 
 When the reviewer is unavailable, the PO can still run batches. The operating rules make each stage self-contained and stop on red. The reviewer later reviews stage by stage from `AGENT_LOG.md` and the per-stage evidence. **Please commit after each stage**, either yourself or by telling the agent "commit after each stage". The reviewer can then diff, bisect and revert one stage at a time.
+
+---
+
+## 7. Stage completion log
+
+### C0 completion (2026-11-28 — docs only, awaiting PO confirmation & review)
+
+- **Deliverables created:** [CRT_ARCHITECTURE_AND_DECISIONS.md](CRT_ARCHITECTURE_AND_DECISIONS.md) (with numerical example, lock order, and QTA integration seam), [CRT_OPEN_DECISIONS.md](CRT_OPEN_DECISIONS.md) (`PD-C1..PD-C10` marked `REC (awaiting PO)` + technical notes `CD1..CD6`), [CRT_REQUIREMENTS_TRACEABILITY.md](CRT_REQUIREMENTS_TRACEABILITY.md) (all 12 FRs: 11 Must + 1 Should, 25 ACs, 5 RULEs), [ADR-0005-crt.md](../architecture/ADR-0005-crt.md) (*Proposed*), and [CRT_C0_REPORT.md](reports/CRT_C0_REPORT.md) (+ `reports/c0/` evidence).
+- **Status:** Docs only — zero code, test, migration, or frontend asset edits; static check `python3 scripts/verify_frontend_assets.py` PASS; full gate not run. Formal acceptance remains `0/33`.
+- **Gate to C1:** Waiting for written PO confirmation of `PD-C1..PD-C10` in [CRT_OPEN_DECISIONS.md](CRT_OPEN_DECISIONS.md) before authorizing Stage C1.

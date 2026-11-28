@@ -1,5 +1,7 @@
 # Stage prompt for the implementing agent — Phase 5 CRT (reusable)
 
+**Easier option:** use the ready-made files in [prompts/](prompts/) and follow [RUNBOOK.md](RUNBOOK.md). This file is the generic template they are built from.
+
 **How the PO uses this:**
 1. Copy everything inside the fence.
 2. Replace `<STAGES>` with the stage(s) you authorize, e.g. `C1`, or `C1, C2`.

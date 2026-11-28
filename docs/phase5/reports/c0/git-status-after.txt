@@ -1,0 +1,15 @@
+# HEAD: 5a536a8 (5a536a8d68bf83f1288cf3fb907ded5789299085)
+## main...origin/main
+ M CLAUDE.md
+ M docs/PROJECT_CONTEXT.md
+ M docs/acceptance-matrix.md
+ M docs/phase5/AGENT_LOG.md
+ M docs/phase5/CRT_IMPLEMENTATION_PLAN.md
+ M docs/phase5/CRT_STAGE_PROMPT.md
+?? docs/architecture/ADR-0005-crt.md
+?? docs/phase5/CRT_ARCHITECTURE_AND_DECISIONS.md
+?? docs/phase5/CRT_OPEN_DECISIONS.md
+?? docs/phase5/CRT_REQUIREMENTS_TRACEABILITY.md
+?? docs/phase5/RUNBOOK.md
+?? docs/phase5/prompts/
+?? docs/phase5/reports/

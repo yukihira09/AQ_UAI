@@ -4,7 +4,9 @@
 
 **MDL update (2026-11-26):** the nine MDL requirements are implemented and have automated evidence (see the Evidence column). Technical verification is not acceptance: they stay **not accepted** until a Tech Lead or Product Owner records sign-off here.
 
-**QTA update (2026-11-27, Q6):** Phase 4 Stages Q0–Q6 (RBAC `0007_qta_access_catalog`, 8-table schema `0008_qta_schema`, PO decisions `PD-Q1..PD-Q6`, `ADR-0004`, Q2–Q4 API/CLI, Q5 `#qta` Admin UI, and Q6 `FR-MDL-020 AC3` populated-QTA isolation proof, `0006 → 0008` populated upgrade, backup/restore rehearsal & [qta-handoff.md](phase4/qta-handoff.md); see [QTA_Q6_REPORT.md](phase4/reports/QTA_Q6_REPORT.md)) are implemented and technically verified via the full `verify_phase2.sh` gate (API: 583 passed, 1 skipped; browser: 21 passed; awaiting Q6 review). Technical verification is not formal acceptance: all 12 `FR-QTA-*` requirements stay **not accepted** (`0/33` total) until Tech Lead / Product Owner sign-off. CRT is not started (Phase 5 awaits separate authorization).
+**QTA update (2026-11-27, Q6):** Phase 4 Stages Q0–Q6 (RBAC `0007_qta_access_catalog`, 8-table schema `0008_qta_schema`, PO decisions `PD-Q1..PD-Q6`, `ADR-0004`, Q2–Q4 API/CLI, Q5 `#qta` Admin UI, and Q6 `FR-MDL-020 AC3` populated-QTA isolation proof, `0006 → 0008` populated upgrade, backup/restore rehearsal & [qta-handoff.md](phase4/qta-handoff.md); see [QTA_Q6_REPORT.md](phase4/reports/QTA_Q6_REPORT.md)) are implemented and technically verified via the full `verify_phase2.sh` gate (API: 583 passed, 1 skipped; browser: 21 passed; awaiting Q6 review). Technical verification is not formal acceptance: all 12 `FR-QTA-*` requirements stay **not accepted** (`0/33` total) until Tech Lead / Product Owner sign-off.
+
+**CRT update (2026-11-28, C0):** Phase 5 Stage C0 (design documents, `PD-C1..PD-C10` open decisions register, [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md), and `ADR-0005` *Proposed*) is complete (docs only; awaiting PO confirmation of `PD-C1..PD-C10`). Zero CRT backend/UI code is implemented; all 12 `FR-CRT-*` requirements stay **not started / not accepted** (`0/33` total).
 
 | FRD | Requirement | Implementation | Evidence |
 | --- | --- | --- | --- |
@@ -29,18 +31,18 @@
 | AQ-FRD-UAI-QTA-001 | FR-QTA-040 | Implemented (Phase 4 Q1–Q6, 2026-11-27); **not accepted** | Verified (technical): [QTA traceability](phase4/QTA_REQUIREMENTS_TRACEABILITY.md) |
 | AQ-FRD-UAI-QTA-001 | FR-QTA-041 | Implemented (Phase 4 Q1–Q6, 2026-11-27); **not accepted** | Verified (technical): [QTA traceability](phase4/QTA_REQUIREMENTS_TRACEABILITY.md) |
 | AQ-FRD-UAI-QTA-001 | FR-QTA-050 | Implemented (Phase 4 Q1–Q6, 2026-11-27); **not accepted** | Verified (technical): [QTA traceability](phase4/QTA_REQUIREMENTS_TRACEABILITY.md) |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-001 | Not started (backend) | Planned acceptance test |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-002 | Not started (backend) | Planned acceptance test |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-010 | Not started (backend) | Planned acceptance test |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-011 | Not started (backend) | Planned acceptance test |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-012 | Not started (backend) | Planned acceptance test |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-013 | Not started (backend) | Planned acceptance test |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-020 | Not started (backend) | Planned acceptance test |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-021 | Not started (backend) | Planned acceptance test |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-022 | Not started (backend) | Planned acceptance test |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-030 | Not started (backend) | Planned acceptance test |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-031 | Not started (backend) | Planned acceptance test |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-040 | Not started (backend) | Planned acceptance test |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-001 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-002 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-010 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-011 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-012 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-013 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-020 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-021 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-022 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-030 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-031 | Not started (Should; deferred per PD-C9) | Planned (optional C7): [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-040 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
 
 Update this table only when a real backend operation, authorized API, and expected result have been verified. Do not mark an item completed because a screen or simulated localStorage behavior exists.
 
