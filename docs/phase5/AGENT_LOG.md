@@ -46,3 +46,18 @@ Rules: [operating rules R9](../agents/ANTIGRAVITY_OPERATING_RULES.md#r9-the-agen
 - Deviations / blocked: none (PO-approved allowlist additions `A2`/`A3` recorded in report §8)
 - Report: reports/CRT_C1_REPORT.md
 - Review status: PENDING
+
+
+## 2026-11-28 · C2 · Gemini 4 Neon · status: IMPLEMENTED-AWAITING-REVIEW
+- Authorized by: PO (`docs/phase5/prompts/03_C1_C2_rbac_and_ledger.md` — `# AQ EduUAI — Phase 5 CRT, stage(s) C1, C2. Authorized by the Project Owner. # Commit mode: commit after each stage.`, plus session confirmation `A2`)
+- Base commit: 222df62   Commit made: local commit created after this entry (`CRT C2: ledger schema 0010 + runtime grants + audit`)
+- Gate: baseline API 591/1 skipped, browser 21 (reused from C1 final gate per R6.1, zero files changed in between) → final API 596/1 skipped (+5), browser 21
+- Files: 27 changed in manifest (+ 2 postflight manifest files `hashes-after.txt`, `changed-files.txt`) — see reports/c2/changed-files.txt
+- Decisions: PD-C1, PD-C2, PD-C6, PD-C7, PD-C8, PD-C10 (`PO` 2026-11-28); session PO confirmation `A2` (allow `db/schema.py`, `migrations/env.py`, `tests/browser/test_operations.py` `HEAD`); PROV raised: none; NEEDS-PO raised: none
+- Deviations / blocked: none (PO-approved allowlist additions `A2` recorded in report §8; first full-gate task interrupted by server restart and re-run cleanly to exit 0)
+- Report: reports/CRT_C2_REPORT.md
+- Review status: PENDING
+
+### Run summary (2026-11-28 · Session 2: C1 + C2)
+- **Stages done:** Pending C0 docs committed locally (`1b6e885`, per PO confirmation `A1`), Stage **C1** (`222df62`, API 591/1 skipped, browser 21), Stage **C2** (committed right after this entry, API 596/1 skipped, browser 21). Both stages `IMPLEMENTED-AWAITING-REVIEW`; zero stops/blocks.
+- **What is next:** PO runs the standard checks (`git log --oneline -4`, `git status --short`, verify `AGENT_LOG.md`) and `git push origin main`, then starts Session 3 ([prompts/04_C3_balances_qta.md](prompts/04_C3_balances_qta.md)) for Stage **C3** (balance engine & QTA integration).

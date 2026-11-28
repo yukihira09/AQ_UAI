@@ -7,6 +7,7 @@ from alembic.util import CommandError
 from sqlalchemy import create_engine, pool
 
 from aq_uai_api.core.config import get_settings
+from aq_uai_api.crt import models as crt_models  # noqa: F401 - register CRT tables
 from aq_uai_api.db import identity, models  # noqa: F401 - register ORM tables
 from aq_uai_api.db.base import Base
 from aq_uai_api.mdl import models as mdl_models  # noqa: F401 - register MDL tables

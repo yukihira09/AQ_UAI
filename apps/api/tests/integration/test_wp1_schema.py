@@ -25,7 +25,7 @@ pytestmark = [
 ALEMBIC_INI = Path(__file__).resolve().parents[2] / "alembic.ini"
 PHASE1 = "0001_phase1_metadata"
 WP1 = "0002_identity_foundation"
-HEAD = "0009_crt_access_catalog"
+HEAD = "0010_crt_ledger"
 WP1_CATALOG = {
     "FOUNDATION_ADMIN": {
         "directory.read",

@@ -17,7 +17,7 @@ from psycopg import sql
 from .conftest import ROOT, TEMPORARY, Stack, connect, free_port
 from .test_admin import admin_session, create_named, login, section, write_api
 
-HEAD = "0009_crt_access_catalog"
+HEAD = "0010_crt_ledger"
 TABLES = (
     "app_metadata",
     "institutions",

@@ -51,6 +51,8 @@ LEGACY_TABLES = frozenset(
         "qta_suspension_restorations",
         "qta_monthly_resets",
         "qta_events",
+        # C2 (0010_crt_ledger). Append-only CRT transaction ledger.
+        "crt_transactions",
     }
 )
 RUNTIME_READ_TABLES = (
@@ -152,6 +154,17 @@ QTA_RUNTIME_PRIVILEGES = {
     ),
     "qta_events": (
         "SELECT, INSERT (institution_id, period_month, event_type, user_id, actor_id, summary)"
+    ),
+}
+# C2 (0010_crt_ledger). Least privilege for the runtime login (FR-CRT-030, RULE-CRT-05):
+# - crt_transactions is strictly append-only (SELECT + column-level INSERT only);
+# - zero UPDATE, zero DELETE; id and created_at stay governed by PostgreSQL defaults.
+CRT_RUNTIME_PRIVILEGES = {
+    "crt_transactions": (
+        "SELECT, INSERT (institution_id, period_month, kind, user_id, model_id, amount, "
+        "decision_number, decision_date, approver, fund_source, note, "
+        "beneficiary_display_name, beneficiary_code, beneficiary_unit_id, "
+        "beneficiary_unit_code, beneficiary_unit_name, request_key, actor_id)"
     ),
 }
 # The credential key ring is for the api service only (D14). Database setup refuses to
@@ -311,7 +324,7 @@ def apply_runtime_privileges(connection: Connection, roles: DatabaseRoles) -> No
     ):
         columns.setdefault(table, set()).add(column)
     for table, privileges in (
-        directory_writes | MDL_RUNTIME_PRIVILEGES | QTA_RUNTIME_PRIVILEGES
+        directory_writes | MDL_RUNTIME_PRIVILEGES | QTA_RUNTIME_PRIVILEGES | CRT_RUNTIME_PRIVILEGES
     ).items():
         if table in present:
             connection.execute(

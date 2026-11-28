@@ -62,6 +62,10 @@ class AuditAction(StrEnum):
     QTA_MONTHLY_RESET_EXECUTED = "qta.monthly_reset_executed"
     # Scheduled 1st-of-month CLI reset (no authenticated browser actor).
     QTA_MONTHLY_RESET_SCHEDULED = "qta.monthly_reset_scheduled"
+    # CRT (Phase 5, C2). Payloads hold IDs, month, amount and decision_number only;
+    # free-text note, approver and fund_source stay out of audit_events.
+    CRT_GRANTED = "crt.granted"
+    CRT_REVOKED = "crt.revoked"
 
 
 class _AuditChanges(BaseModel):
@@ -289,6 +293,14 @@ class MonthlyResetRecorded(_AuditChanges):
     trigger_mode: ResetTriggerCode
 
 
+class CrtTransactionRecorded(_AuditChanges):
+    user_id: UUID
+    model_id: UUID
+    period_month: date
+    amount: int = Field(ge=1, le=1_000_000_000)
+    decision_number: str = Field(min_length=1, max_length=128)
+
+
 _EVENT_RULES = {
     AuditAction.USER_CREATED: ("user", "SUCCESS", UserCreated),
     AuditAction.USER_PROFILE_UPDATED: ("user", "SUCCESS", NameChange),
@@ -330,6 +342,8 @@ _EVENT_RULES = {
     AuditAction.QTA_USER_RESTORED: ("qta_suspension", "SUCCESS", UserRestored),
     AuditAction.QTA_MONTHLY_RESET_EXECUTED: ("qta_monthly_reset", "SUCCESS", MonthlyResetRecorded),
     AuditAction.QTA_MONTHLY_RESET_SCHEDULED: ("qta_monthly_reset", "SUCCESS", MonthlyResetRecorded),
+    AuditAction.CRT_GRANTED: ("crt_transaction", "SUCCESS", CrtTransactionRecorded),
+    AuditAction.CRT_REVOKED: ("crt_transaction", "SUCCESS", CrtTransactionRecorded),
 }
 _OPERATOR_ACTIONS = {
     AuditAction.AUTH_OPERATOR_RESET,

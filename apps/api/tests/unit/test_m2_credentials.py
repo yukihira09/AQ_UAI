@@ -329,6 +329,7 @@ def test_direct_construction_enforces_the_same_rules(keys):
 
 def test_every_application_table_is_known_to_provisioning():
     """Regression: a bootstrap-restored database must remain provisionable."""
+    from aq_uai_api.crt import models as crt_models  # noqa: F401
     from aq_uai_api.db import identity, models  # noqa: F401 - register tables
     from aq_uai_api.db.base import Base
     from aq_uai_api.db.provision import LEGACY_TABLES
