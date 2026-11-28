@@ -35,3 +35,14 @@ Rules: [operating rules R9](../agents/ANTIGRAVITY_OPERATING_RULES.md#r9-the-agen
 - Decisions: PD-C1..PD-C10 updated to status `PO` (date `2026-11-28`, provenance `PO in chat`); verbatim PO decision recorded in `docs/phase5/CRT_OPEN_DECISIONS.md`
 - Deviations / blocked: none (PD-C1..PD-C10 gate cleared; Stage C1 awaits explicit PO authorization)
 - Review status: PENDING
+
+
+## 2026-11-28 · C1 · Gemini 4 Neon · status: IMPLEMENTED-AWAITING-REVIEW
+- Authorized by: PO (`docs/phase5/prompts/03_C1_C2_rbac_and_ledger.md` — `# AQ EduUAI — Phase 5 CRT, stage(s) C1, C2. Authorized by the Project Owner. # Commit mode: commit after each stage.`, plus session confirmations `A1`–`A3`)
+- Base commit: 1b6e885   Commit made: local commit created after this entry (`CRT C1: access catalog 0009 + RBAC policy`)
+- Gate: baseline API 583/1 skipped, browser 21 → final API 591/1 skipped (+8), browser 21
+- Files: 28 changed in manifest (+ 2 postflight manifest files `hashes-after.txt`, `changed-files.txt`) — see reports/c1/changed-files.txt
+- Decisions: PD-C5 & PD-C10 (`PO` 2026-11-28); session PO confirmations `A1` (commit C0 as `1b6e885`), `A2` (allow `db/schema.py` & `tests/browser/test_operations.py` `HEAD`), `A3` (`pages.mjs` `assignmentFields` scope guards); PROV raised: none; NEEDS-PO raised: none
+- Deviations / blocked: none (PO-approved allowlist additions `A2`/`A3` recorded in report §8)
+- Report: reports/CRT_C1_REPORT.md
+- Review status: PENDING

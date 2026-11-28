@@ -1,7 +1,7 @@
 # ADR-0005 · CRT individual monthly quota grants, revocations, and append-only ledger
 
-**Status:** **Proposed.** Design baseline prepared in Stage C0 (2026-11-28). Ten policy decisions (**`PD-C1..PD-C10`**) are recorded as **`REC (awaiting PO)`** in [CRT_OPEN_DECISIONS.md](../phase5/CRT_OPEN_DECISIONS.md). No CRT code, migration, test, or UI asset has been implemented yet. Not signed off by the Project Owner, Tech Lead, or institutional authority. This ADR stays **Proposed** until formal acceptance is recorded.
-**Date:** 2026-11-28 (Stage C0).
+**Status:** **Proposed.** Design baseline prepared in Stage C0 (2026-11-28); **`PD-C1..PD-C10`** confirmed by the Project Owner on `2026-11-28` (`PO in chat`, recorded in [CRT_OPEN_DECISIONS.md](../phase5/CRT_OPEN_DECISIONS.md)). Stage **C1** (`0009_crt_access_catalog` RBAC catalog & policy) is implemented and technically verified (awaiting review). No CRT ledger table, API routes, or `#crt` UI exist yet. This ADR stays **Proposed** until formal acceptance is recorded (`0/33`).
+**Date:** 2026-11-28 (Stage C1).
 **Scope:** CRT only ([AQ-FRD-UAI-CRT-001](../frd/AQ-FRD-UAI-CRT-001.md)). Integrates with Phase 4 QTA exclusively through the Stage C3 balance/allocation seam; Phase 3 MDL remains read-only and unmodified.
 **Detail:** [architecture](../phase5/CRT_ARCHITECTURE_AND_DECISIONS.md) · [decisions](../phase5/CRT_OPEN_DECISIONS.md) · [plan](../phase5/CRT_IMPLEMENTATION_PLAN.md) · [traceability](../phase5/CRT_REQUIREMENTS_TRACEABILITY.md).
 
@@ -36,6 +36,6 @@ CRT lets an authorized AI allocation administrator (school-wide or unit-scoped) 
 
 | Date | Who | Scope | Kind |
 | --- | --- | --- | --- |
-| *Pending* | Project Owner | `PD-C1..PD-C10` in [CRT_OPEN_DECISIONS.md](../phase5/CRT_OPEN_DECISIONS.md) | *Awaiting written PO confirmation before Stage C1* |
+| 2026-11-28 | Project Owner | `PD-C1..PD-C10` in [CRT_OPEN_DECISIONS.md](../phase5/CRT_OPEN_DECISIONS.md) | Policy decisions approved as recommended in chat (not formal FRD acceptance) |
 
 Everything in this ADR remains **Proposed**. Do not infer approval or formal acceptance from this entry.

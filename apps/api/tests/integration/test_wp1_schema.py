@@ -25,7 +25,7 @@ pytestmark = [
 ALEMBIC_INI = Path(__file__).resolve().parents[2] / "alembic.ini"
 PHASE1 = "0001_phase1_metadata"
 WP1 = "0002_identity_foundation"
-HEAD = "0008_qta_schema"
+HEAD = "0009_crt_access_catalog"
 WP1_CATALOG = {
     "FOUNDATION_ADMIN": {
         "directory.read",
@@ -37,12 +37,16 @@ WP1_CATALOG = {
     "DIRECTORY_READER": {"directory.read"},
     "UNIT_DIRECTORY_MANAGER": {"directory.read", "directory.profile.update"},
 }
-# M1 adds AI_MODEL_ADMIN; Q1 adds AI_QUOTA_ADMIN and AI_QUOTA_VIEWER.
+# M1 adds AI_MODEL_ADMIN; Q1 adds AI_QUOTA_ADMIN and AI_QUOTA_VIEWER;
+# C1 adds AI_ALLOCATION_ADMIN, AI_ALLOCATION_UNIT_ADMIN and AI_ALLOCATION_VIEWER.
 # FOUNDATION_ADMIN and the WP1 roles must not change.
 CATALOG = WP1_CATALOG | {
     "AI_MODEL_ADMIN": {"mdl.read", "mdl.manage"},
     "AI_QUOTA_ADMIN": {"qta.read", "qta.manage"},
     "AI_QUOTA_VIEWER": {"qta.read"},
+    "AI_ALLOCATION_ADMIN": {"crt.read", "crt.grant", "crt.reclaim"},
+    "AI_ALLOCATION_UNIT_ADMIN": {"crt.read", "crt.grant", "crt.reclaim"},
+    "AI_ALLOCATION_VIEWER": {"crt.read"},
 }
 
 

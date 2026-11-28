@@ -127,6 +127,9 @@ def test_user_and_unit_lifecycle_with_persisted_credentials_and_grants(directory
         "AI_MODEL_ADMIN",
         "AI_QUOTA_ADMIN",
         "AI_QUOTA_VIEWER",
+        "AI_ALLOCATION_ADMIN",
+        "AI_ALLOCATION_UNIT_ADMIN",
+        "AI_ALLOCATION_VIEWER",
     }
     alpha = create_unit(admin, "ALPHA")
     beta = create_unit(admin, "BETA")

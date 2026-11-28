@@ -1,6 +1,6 @@
 # Phase 5 — CRT (Cấp / Thu hồi Hạn mức) implementation plan
 
-**Status (2026-11-28, C0):** Stage **C0** (design documents, `PD-C1..PD-C10` open decisions register, traceability matrix, and `ADR-0005` *Proposed*) is complete and awaiting PO confirmation of `PD-C1..PD-C10` (plus reviewer check). **No CRT code, migration, test, or UI asset is implemented yet.** Stage C1+ requires explicit PO confirmation of `PD-C1..PD-C10` and stage authorization (see [operating rules](../agents/ANTIGRAVITY_OPERATING_RULES.md) R1).
+**Status (2026-11-28, C1):** Policy decisions **`PD-C1..PD-C10`** are confirmed (`PO`, `2026-11-28`). Stage **C0** (design docs) and Stage **C1** (`0009_crt_access_catalog` RBAC catalog, `authorization/policy.py`, `db/identity.py` constraints, `pages.mjs` labels/scopes) are implemented and technically verified (awaiting review). **No CRT ledger table, routes, or `#crt` UI exist yet.** Formal acceptance remains `0/33`.
 **FRD:** [AQ-FRD-UAI-CRT-001](../frd/AQ-FRD-UAI-CRT-001.md): 9 Must FRs (001, 002, 010, 011, 012, 013, 020, 021, 022, 030, 040), 1 Should (031), RULE-CRT-01..05.
 **Builds on:**
 - QTA Phase 4: [handoff](../phase4/qta-handoff.md) §8 "Notes for Phase 5", [architecture](../phase4/QTA_ARCHITECTURE_AND_DECISIONS.md), PD-Q1 (one unit, "đơn vị hạn mức"), lock namespaces 52000–52003.
@@ -225,4 +225,9 @@ When the reviewer is unavailable, the PO can still run batches. The operating ru
 
 - **Deliverables created:** [CRT_ARCHITECTURE_AND_DECISIONS.md](CRT_ARCHITECTURE_AND_DECISIONS.md) (with numerical example, lock order, and QTA integration seam), [CRT_OPEN_DECISIONS.md](CRT_OPEN_DECISIONS.md) (`PD-C1..PD-C10` marked `REC (awaiting PO)` + technical notes `CD1..CD6`), [CRT_REQUIREMENTS_TRACEABILITY.md](CRT_REQUIREMENTS_TRACEABILITY.md) (all 12 FRs: 11 Must + 1 Should, 25 ACs, 5 RULEs), [ADR-0005-crt.md](../architecture/ADR-0005-crt.md) (*Proposed*), and [CRT_C0_REPORT.md](reports/CRT_C0_REPORT.md) (+ `reports/c0/` evidence).
 - **Status:** Docs only — zero code, test, migration, or frontend asset edits; static check `python3 scripts/verify_frontend_assets.py` PASS; full gate not run. Formal acceptance remains `0/33`.
-- **Gate to C1:** Waiting for written PO confirmation of `PD-C1..PD-C10` in [CRT_OPEN_DECISIONS.md](CRT_OPEN_DECISIONS.md) before authorizing Stage C1.
+- **Gate to C1:** Waiting for written PO confirmation of `PD-C1..PD-C10` in [CRT_OPEN_DECISIONS.md](CRT_OPEN_DECISIONS.md) before authorizing Stage C1. *(Confirmed by PO on 2026-11-28; committed locally as `1b6e885`.)*
+
+### C1 completion (2026-11-28 — implemented, awaiting review)
+
+- **Deliverables:** Migration `0009_crt_access_catalog` (`crt.read`, `crt.grant`, `crt.reclaim`; direct-only roles `AI_ALLOCATION_ADMIN` GLOBAL, `AI_ALLOCATION_UNIT_ADMIN` UNIT, `AI_ALLOCATION_VIEWER` GLOBAL/UNIT; 5 PostgreSQL `CHECK` constraints), mirrored ORM constraints in `db/identity.py`, `REQUIRED_SCHEMA_REVISION = "0009_crt_access_catalog"` in `db/schema.py`, `PermissionCode` & `_ROLE_SCOPES` in `authorization/policy.py` (keeping all three CRT permissions outside `_CENTRAL_PERMISSIONS` so `UNIT` scope resolves cleanly), `pages.mjs` permission labels & `assignmentFields` direct/scope restrictions, new `test_c1_contracts.py` (4 unit tests) and `test_c1_crt_access.py` (4 PostgreSQL integration tests), pinned test updates, and [CRT_C1_REPORT.md](reports/CRT_C1_REPORT.md) (+ `reports/c1/` evidence).
+- **Verification:** Full `verify_phase2.sh` gate PASS — API **`591 passed, 1 skipped`** (`+8` over baseline `583`), browser **`21 passed`**, `alembic check` clean, 0 `/api/v1/crt` routes, 2/2 mutation proofs failed on target assertions with byte-identical SHA256 restoration. Formal acceptance remains `0/33`.

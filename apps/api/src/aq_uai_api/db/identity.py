@@ -207,6 +207,14 @@ class UserRoleAssignment(UUIDPrimaryKey, Base):
             "role_code <> 'AI_QUOTA_ADMIN' OR scope = 'GLOBAL'",
             name="ck_user_role_assignments_qta_admin_global",
         ),
+        sa.CheckConstraint(
+            "role_code <> 'AI_ALLOCATION_ADMIN' OR scope = 'GLOBAL'",
+            name="ck_user_role_assignments_crt_admin_global",
+        ),
+        sa.CheckConstraint(
+            "role_code <> 'AI_ALLOCATION_UNIT_ADMIN' OR scope = 'UNIT'",
+            name="ck_user_role_assignments_crt_unit_admin_unit",
+        ),
         sa.Index("ix_user_role_assignments_user", "user_id"),
         sa.Index("ix_user_role_assignments_institution_unit", "institution_id", "unit_id"),
     )
@@ -257,6 +265,16 @@ class GroupRoleAssignment(UUIDPrimaryKey, Base):
         ),
         sa.CheckConstraint(
             "role_code <> 'AI_QUOTA_VIEWER'", name="ck_group_role_assignments_no_qta_viewer"
+        ),
+        sa.CheckConstraint(
+            "role_code <> 'AI_ALLOCATION_ADMIN'", name="ck_group_role_assignments_no_crt_admin"
+        ),
+        sa.CheckConstraint(
+            "role_code <> 'AI_ALLOCATION_UNIT_ADMIN'",
+            name="ck_group_role_assignments_no_crt_unit_admin",
+        ),
+        sa.CheckConstraint(
+            "role_code <> 'AI_ALLOCATION_VIEWER'", name="ck_group_role_assignments_no_crt_viewer"
         ),
         sa.Index("ix_group_role_assignments_group", "group_id"),
         sa.Index("ix_group_role_assignments_institution_unit", "institution_id", "unit_id"),

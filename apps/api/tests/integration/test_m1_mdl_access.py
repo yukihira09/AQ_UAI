@@ -50,10 +50,23 @@ def sign_in(db, username):
 
 def test_foundation_admin_and_directory_roles_gain_no_mdl_authority(directory):
     caps = capabilities(directory.admin)
-    assert set(caps) == DIRECTORY_KEYS | {"mdl.read", "mdl.manage", "qta.read", "qta.manage"}
+    assert set(caps) == DIRECTORY_KEYS | {
+        "mdl.read",
+        "mdl.manage",
+        "qta.read",
+        "qta.manage",
+        "crt.read",
+        "crt.grant",
+        "crt.reclaim",
+    }
     assert all(has_scope(caps[key]) for key in DIRECTORY_KEYS)
     assert not has_scope(caps["mdl.read"]) and not has_scope(caps["mdl.manage"])
     assert not has_scope(caps["qta.read"]) and not has_scope(caps["qta.manage"])
+    assert (
+        not has_scope(caps["crt.read"])
+        and not has_scope(caps["crt.grant"])
+        and not has_scope(caps["crt.reclaim"])
+    )
     roles = {
         item["code"]: item["permissions"]
         for item in expect(get(directory.admin, "/roles"), 200)["items"]

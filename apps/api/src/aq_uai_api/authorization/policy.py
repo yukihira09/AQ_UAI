@@ -35,6 +35,9 @@ class PermissionCode(StrEnum):
     MDL_MANAGE = "mdl.manage"
     QTA_READ = "qta.read"
     QTA_MANAGE = "qta.manage"
+    CRT_READ = "crt.read"
+    CRT_GRANT = "crt.grant"
+    CRT_RECLAIM = "crt.reclaim"
 
 
 class GrantScope(StrEnum):
@@ -61,6 +64,12 @@ _ROLE_SCOPES = {
     # GLOBAL (Board) or exact-UNIT (Unit Head lookup). Neither may be group-inherited.
     ("AI_QUOTA_ADMIN", GrantSubject.USER): {GrantScope.GLOBAL},
     ("AI_QUOTA_VIEWER", GrantSubject.USER): {GrantScope.GLOBAL, GrantScope.UNIT},
+    # CRT authority (PD-C5, PD-C10): AI_ALLOCATION_ADMIN is direct GLOBAL only;
+    # AI_ALLOCATION_UNIT_ADMIN is direct UNIT only; AI_ALLOCATION_VIEWER is direct
+    # GLOBAL or exact-UNIT. None may be inherited through an authorization group.
+    ("AI_ALLOCATION_ADMIN", GrantSubject.USER): {GrantScope.GLOBAL},
+    ("AI_ALLOCATION_UNIT_ADMIN", GrantSubject.USER): {GrantScope.UNIT},
+    ("AI_ALLOCATION_VIEWER", GrantSubject.USER): {GrantScope.GLOBAL, GrantScope.UNIT},
 }
 _CENTRAL_PERMISSIONS = {
     PermissionCode.DIRECTORY_MANAGE,

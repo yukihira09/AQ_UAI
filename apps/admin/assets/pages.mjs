@@ -38,6 +38,7 @@ const permissions = {
   'directory.manage': 'Quản lý danh bạ', 'authorization.manage': 'Quản lý phân quyền', 'audit.read': 'Xem nhật ký',
   'mdl.read': 'Xem cấu hình mô hình AI', 'mdl.manage': 'Quản lý nhà cung cấp & mô hình AI',
   'qta.read': 'Xem hạn mức AI theo nhóm', 'qta.manage': 'Quản lý hạn mức AI & cắt / khôi phục',
+  'crt.read': 'Xem cấp / thu hồi hạn mức AI', 'crt.grant': 'Cấp bổ sung hạn mức AI', 'crt.reclaim': 'Thu hồi hạn mức AI',
 };
 
 export const sections = {
@@ -255,7 +256,7 @@ function roles(context) {
 }
 
 function assignmentFields(context, catalog, group) {
-  const choices = catalog.items.map(role => role.code).filter(code => !group || !['FOUNDATION_ADMIN', 'AI_MODEL_ADMIN', 'AI_QUOTA_ADMIN', 'AI_QUOTA_VIEWER'].includes(code));
+  const choices = catalog.items.map(role => role.code).filter(code => !group || !['FOUNDATION_ADMIN', 'AI_MODEL_ADMIN', 'AI_QUOTA_ADMIN', 'AI_QUOTA_VIEWER', 'AI_ALLOCATION_ADMIN', 'AI_ALLOCATION_UNIT_ADMIN', 'AI_ALLOCATION_VIEWER'].includes(code));
   const role = field({ name: 'role_code', label: 'Vai trò', required: true, options: choices.map(code => [code, code]) });
   const scopeField = field({ name: 'scope', label: 'Phạm vi', required: true, options: enumOptions(['GLOBAL', 'UNIT']) });
   const unit = unitSelect(context, 'unit_id', 'Đơn vị áp dụng');
@@ -265,8 +266,8 @@ function assignmentFields(context, catalog, group) {
   roleInput.value = choices[0] ?? '';
   function update() {
     const previous = scope.value;
-    const allowed = ['FOUNDATION_ADMIN', 'AI_MODEL_ADMIN', 'AI_QUOTA_ADMIN'].includes(roleInput.value) ? ['GLOBAL']
-      : roleInput.value === 'UNIT_DIRECTORY_MANAGER' ? ['UNIT'] : ['GLOBAL', 'UNIT'];
+    const allowed = ['FOUNDATION_ADMIN', 'AI_MODEL_ADMIN', 'AI_QUOTA_ADMIN', 'AI_ALLOCATION_ADMIN'].includes(roleInput.value) ? ['GLOBAL']
+      : ['UNIT_DIRECTORY_MANAGER', 'AI_ALLOCATION_UNIT_ADMIN'].includes(roleInput.value) ? ['UNIT'] : ['GLOBAL', 'UNIT'];
     scope.replaceChildren(...enumOptions(allowed).map(([value, title]) => el('option', { value }, title)));
     scope.value = allowed.includes(previous) ? previous : allowed[0];
     unit.hidden = unitInput.disabled = scope.value !== 'UNIT';

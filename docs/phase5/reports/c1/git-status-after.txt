@@ -1,0 +1,22 @@
+ M CLAUDE.md
+ M apps/admin/assets/pages.mjs
+ M apps/api/src/aq_uai_api/authorization/policy.py
+ M apps/api/src/aq_uai_api/db/identity.py
+ M apps/api/src/aq_uai_api/db/schema.py
+ M apps/api/tests/integration/test_m1_mdl_access.py
+ M apps/api/tests/integration/test_m2_mdl_schema.py
+ M apps/api/tests/integration/test_wp1_schema.py
+ M apps/api/tests/integration/test_wp5_directory.py
+ M docs/PROJECT_CONTEXT.md
+ M docs/acceptance-matrix.md
+ M docs/architecture/ADR-0005-crt.md
+ M docs/phase5/AGENT_LOG.md
+ M docs/phase5/CRT_ARCHITECTURE_AND_DECISIONS.md
+ M docs/phase5/CRT_IMPLEMENTATION_PLAN.md
+ M docs/phase5/CRT_REQUIREMENTS_TRACEABILITY.md
+ M tests/browser/test_operations.py
+?? apps/api/migrations/versions/0009_crt_access_catalog.py
+?? apps/api/tests/integration/test_c1_crt_access.py
+?? apps/api/tests/unit/test_c1_contracts.py
+?? docs/phase5/reports/CRT_C1_REPORT.md
+?? docs/phase5/reports/c1/

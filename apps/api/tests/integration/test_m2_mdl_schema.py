@@ -541,13 +541,13 @@ def test_populated_m1_database_upgrades_to_m2_without_changes():
             assert connection.execute("SELECT version_num FROM alembic_version").fetchone() == (
                 REQUIRED_SCHEMA_REVISION,
             )
-            # Upgrading 0003 -> head adds QTA roles (+2) and role_permissions (+3) while
-            # preserving all existing user_role_assignments and users verbatim.
+            # Upgrading 0003 -> head adds QTA roles (+2, +3 perms) and CRT roles (+3, +7 perms)
+            # while preserving all existing user_role_assignments and users verbatim.
             after = connection.execute(
                 "SELECT (SELECT count(*) FROM roles), (SELECT count(*) FROM role_permissions),"
                 " (SELECT count(*) FROM user_role_assignments), (SELECT count(*) FROM users)"
             ).fetchone()
-            assert after == (before[0] + 2, before[1] + 3, before[2], before[3])
+            assert after == (before[0] + 5, before[1] + 10, before[2], before[3])
             assert connection.execute(
                 "SELECT role_code, scope FROM user_role_assignments WHERE user_id = %s", (user,)
             ).fetchone() == ("AI_MODEL_ADMIN", "GLOBAL")
