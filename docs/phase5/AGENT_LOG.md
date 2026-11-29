@@ -72,3 +72,14 @@ Rules: [operating rules R9](../agents/ANTIGRAVITY_OPERATING_RULES.md#r9-the-agen
 - Deviations / blocked: none (PO-approved allowlist additions `A1` recorded in report §8; `qta/queries.py` also passes `user_state=user.state` to preserve QTA's `lookup_count <= 8` query bound without touching `test_q4_qta_killswitch_reset.py`)
 - Report: reports/CRT_C3_REPORT.md
 - Review status: PENDING
+
+
+## 2026-11-29 · C4 · Gemini 4 Neon · status: IMPLEMENTED-AWAITING-REVIEW
+- Authorized by: PO (`docs/phase5/prompts/05_C4_api.md` — `# AQ EduUAI — Phase 5 CRT, stage(s) C4. Authorized by the Project Owner. # Commit mode: commit after each stage.`, plus in-session authorization `Proceed with Stage C4 here (A1 approved)`)
+- Base commit: 152c8ec   Commit made: local commit created after this entry (`CRT C4: grant, revoke, balances & ledger API + concurrency tests`)
+- Gate: baseline API 613/1 skipped, browser 21 (reused from C3 final gate per R6.1, zero files changed in between) → final API 627/1 skipped (+14), browser 21; 4/4 mutation proofs passed (`M1` remove `52001` lock, `M2` drop revocable check, `M3` ignore `request_key`, `M4` skip unit-scope check — all restored byte-identically to SHA256 `a3ffecd29453c815329eb2305f292e858fd37e05d2a9ca9bd1365c0c696d6405`)
+- Files: 28 entries in manifest (26 Stage C4 files + 2 gitignored local `.pytest_cache` files, plus 2 postflight manifest files `hashes-after.txt`, `changed-files.txt`) — see reports/c4/changed-files.txt
+- Decisions: PD-C1..PD-C10 (`PO` 2026-11-28); session PO confirmation `A1` (`apps/api/tests/unit/test_q1_contracts.py` 2-line slice update); PROV raised: `PROV-C4-1` (`GET /crt/ledger` omitting `month` returns all months newest-first; `?month=YYYY-MM` filters strictly), `PROV-C4-2` (target scope `404` checked before `request_key` replay/reuse, which runs before ceiling/balance checks); NEEDS-PO raised: none
+- Deviations / blocked: none (PO-approved allowlist addition `A1` recorded in report §8; zero edits to `qta/`, `mdl/`, `db/`, `authorization/`, `migrations/`, `apps/admin/`, `apps/web/`)
+- Report: reports/CRT_C4_REPORT.md
+- Review status: PENDING

@@ -336,7 +336,7 @@ def test_qta_openapi_has_no_forbidden_fields_and_rejects_unknown_inputs(openapi)
 
 
 def test_mdl_import_closure_reaches_no_qta_code():
-    """FR-MDL-020 AC3 (static): every aq_uai_api module reachable from MDL never touches QTA."""
+    """FR-MDL-020 AC3 / R10 (static): every aq_uai_api module reachable from MDL never touches QTA or CRT."""
     seen: set[str] = set()
     queue = ["aq_uai_api.mdl", "aq_uai_api.api.v1.mdl"]
     queue += [f"aq_uai_api.mdl.{path.stem}" for path in (SRC_ROOT / "mdl").glob("*.py")]
@@ -360,4 +360,6 @@ def test_mdl_import_closure_reaches_no_qta_code():
                 queue += [f"{node.module}.{alias.name}" for alias in node.names]
         if spec.submodule_search_locations:
             queue += [f"{name}.{path.stem}" for path in Path(spec.origin).parent.glob("*.py")]
+    # Non-vacuous check: CRT modules exist and are completely outside MDL's import closure.
+    assert (SRC_ROOT / "crt" / "service.py").exists() and (SRC_ROOT / "api" / "v1" / "crt.py").exists()
     assert not [mod for mod in seen if re.search(r"qta|quota|credit|crt", mod)]

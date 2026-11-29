@@ -47,7 +47,8 @@ def test_qta_permissions_and_role_shapes_are_strictly_bounded():
 
 def test_qta_error_codes_are_appended_after_mdl_codes():
     names = [code.name for code in ErrorCode]
-    assert names[-len(QTA_CODES) :] == QTA_CODES
+    mdl_end = names.index("MDL_CHARGES_NOT_ACKNOWLEDGED") + 1
+    assert names[mdl_end : mdl_end + len(QTA_CODES)] == QTA_CODES
     assert len({code.value for code in ErrorCode}) == len(names)
 
 

@@ -28,6 +28,7 @@ _PRIVATE_API_PATHS = tuple(
         "directory",
         "mdl",
         "qta",
+        "crt",
     )
 )
 
@@ -78,6 +79,27 @@ class ErrorCode(Enum):
     )
     QTA_DUPLICATE = (409, "A quota group or policy with the same identity already exists.")
     QTA_PERIOD_NOT_OPEN = (422, "Only the current or next month can be used here.")
+    # CRT (Phase 5, C4). Appended after QTA codes for the same status-mapping reason.
+    CRT_BUDGET_NOT_RECORDED = (
+        409,
+        "No monthly institutional budget has been recorded for the current month.",
+    )
+    CRT_EXCEEDS_REMAINING = (
+        409,
+        "The grant exceeds the institution's remaining monthly allocation.",
+    )
+    CRT_EXCEEDS_BALANCE = (
+        409,
+        "The revocation exceeds the user's revocable monthly balance.",
+    )
+    CRT_TARGET_NOT_ELIGIBLE = (
+        422,
+        "The target account is not eligible for quota allocation adjustments.",
+    )
+    CRT_REQUEST_KEY_REUSED = (
+        409,
+        "This request key was already used with a different request.",
+    )
 
 
 _USED_IN_ITEM = re.compile(r"[a-z][a-z0-9_.-]{0,63}")
@@ -112,11 +134,15 @@ def _non_negative_int(value: object) -> int:
 # shapes, so adding a key is a reviewed contract change rather than a free-form message.
 # ``reasons`` (M5): fixed eligibility codes such as ``primary.dpa_missing``; same shape rule.
 # ``deficit`` / ``allocated`` (Q1, FR-QTA-011): non-negative integers for cap reduction checks.
+# ``remaining`` / ``revocable`` (C4, FR-CRT-013 / FR-CRT-021): non-negative integers for grant
+# ceiling and revocable balance checks.
 _DETAIL_VALIDATORS = {
     "used_in": _used_in,
     "reasons": _reasons,
     "deficit": _non_negative_int,
     "allocated": _non_negative_int,
+    "remaining": _non_negative_int,
+    "revocable": _non_negative_int,
 }
 
 

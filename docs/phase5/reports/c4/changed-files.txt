@@ -1,0 +1,135 @@
+--- docs/phase5/reports/c4/hashes-before.txt	2026-11-29 16:40:20.251835334 +0700
++++ docs/phase5/reports/c4/hashes-after.txt	2026-11-29 19:58:31.944341019 +0700
+@@ -1,7 +1,7 @@
+ 77209b8d520b2307e84ed90ffd435557c7ee3c79ab69faf3ce3a54f911ebeac0  .github/workflows/ci.yml
+ 5729a3ed02d8b2db76fdf71beef8e6a7885ad5ace578366b7f2ed389acc8de7e  .github/workflows/context-snapshot.yml
+ 83985d3af09b091f39ebfb99ce046d5f4cc069934cf120e3a29478ca89d46c11  AGENTS.md
+-9fb734bd3d5b985c5331e98d52fbcb4163455bc4e04e842da8ec1efe40c41447  CLAUDE.md
++53e7cbb97fc4d41fde2336b1c903dd618c32e1c145c183dcc6ca85f588a99842  CLAUDE.md
+ a33fc2365e4a72c4cd7df5641ca3f9caba19c4a45899a4baa63ade92157f3ba7  README.md
+ 9d672a0e423ece07a1afd3c297d7dcdaddd16e9fccf0ae50151c23ea079c11ee  apps/admin/assets/admin.css
+ 6bfe7907555b00e7b93614f357efc22e8ebb32a711cffaef32ecb31b4115949e  apps/admin/assets/api.mjs
+@@ -14,8 +14,8 @@
+ 3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd  apps/api/.pytest_cache/.gitignore
+ 37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4  apps/api/.pytest_cache/CACHEDIR.TAG
+ 73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad  apps/api/.pytest_cache/README.md
+-44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a  apps/api/.pytest_cache/v/cache/lastfailed
+-5d134a61fdb1dbd2edfdbedd816661ffd052d2ca56a1c06ade75daf85b76f031  apps/api/.pytest_cache/v/cache/nodeids
++1651c9c2c088c787ac56f5ee461cc617bf5f2e52fb9f67ec0eab64c1d142894f  apps/api/.pytest_cache/v/cache/lastfailed
++6f1278ca4fa5dcdc719bf4434c0f8d6719211a9b6da0a5836da20061317604ef  apps/api/.pytest_cache/v/cache/nodeids
+ 1d43a32ca016552ee7598dacc884b9e020036cd37bceea0a4688d5762e5ee0fb  apps/api/Dockerfile
+ 129c12e281bdde64cab75ebf3d4c170966d5c2d254da80044adf847c6a871fe1  apps/api/README.md
+ be6dc9500be28b42d507ee7014c4731b3f51da66b983f15e5af1c4a9b9ba7625  apps/api/alembic.ini
+@@ -39,9 +39,10 @@
+ c9fded949fdfb0253e16275ee2d8ee1f6e7d10c242ca9e17634b9bf6bbcbb63a  apps/api/src/aq_edu_uai_api.egg-info/top_level.txt
+ 1d2309d4a4f0b04493757b75866b9b59618a137f6ad4892aba63d5fcdc31b75f  apps/api/src/aq_uai_api/__init__.py
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  apps/api/src/aq_uai_api/api/__init__.py
+-c8d19a76ee82b8283207ab9e5b14395ac109c07882b2532a67fe75e1f4137cd1  apps/api/src/aq_uai_api/api/errors.py
++c6516b8c7b457c7f385d22d042c3ea00e401d1b1b617b32bb6ff85741408a6d1  apps/api/src/aq_uai_api/api/errors.py
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  apps/api/src/aq_uai_api/api/v1/__init__.py
+ d781fc13776af32d4181a2902e76afa324adbcccdb333cfdfd7d7ee31598eee1  apps/api/src/aq_uai_api/api/v1/auth.py
++7c2c2a172d3e5745b054f8e2e2eee604581a41057b5c2399da0034e6898596c3  apps/api/src/aq_uai_api/api/v1/crt.py
+ 7135a89b9c65347c5120d87c6fea851e51c0a25ad41c53b8a4579974ed5f8ab7  apps/api/src/aq_uai_api/api/v1/directory.py
+ b65008c1c49e79646ea74b284a102a25a4f46b34da05c93715df2a16c2e2aad2  apps/api/src/aq_uai_api/api/v1/mdl.py
+ 54ec03f99ddcf7983e94ad6f43a67bb6a3fcccf645eb9511ab649ea1c43723c6  apps/api/src/aq_uai_api/api/v1/qta.py
+@@ -60,6 +61,9 @@
+ 0f273f04808ad855be0a7d2323e0cef164b13404cdd386b603f8e81115f3bee6  apps/api/src/aq_uai_api/crt/__init__.py
+ eb703359307de2b942bed87aba4dc1d777b87211559250690651a39196e9836b  apps/api/src/aq_uai_api/crt/balances.py
+ a536cb106b5cfc0bc6fed202bbe4a6de72c395b61b81f08a9b7c5bd173091676  apps/api/src/aq_uai_api/crt/models.py
++35f05e5f6d4526b7144ea5f4ef99c3773d1f98681c5a98a1245541e43b193641  apps/api/src/aq_uai_api/crt/queries.py
++f9eb5aebe57a8629a6823cf0e917b3c4bee20b2f4274369e2a0fe74e52c4779f  apps/api/src/aq_uai_api/crt/schemas.py
++a3ffecd29453c815329eb2305f292e858fd37e05d2a9ca9bd1365c0c696d6405  apps/api/src/aq_uai_api/crt/service.py
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  apps/api/src/aq_uai_api/db/__init__.py
+ 39399856aaa4d2ca1c0c83e42fa4ad2f93dcbedc351d6facaec0001394c01b6c  apps/api/src/aq_uai_api/db/audit.py
+ acd9efdf2c9c301a4a62aee5c5a8bc5e492ff971ffc94de1d19ba8e6e098913a  apps/api/src/aq_uai_api/db/base.py
+@@ -73,7 +77,7 @@
+ 0a568ff4d34ca393419f67887bffc6ff3b67ec3a4e62fe28d17603a9796dd0aa  apps/api/src/aq_uai_api/directory/queries.py
+ 95d744d935e1000295c7abd03417b36790f7c2f9e7dc9a0e44cd1fabf8a8695a  apps/api/src/aq_uai_api/directory/schemas.py
+ cb82f2270dcca9d203777588412889e01136ac3a6ace5567a2be50e3ae737356  apps/api/src/aq_uai_api/directory/service.py
+-87dbc0d2c1aa36e219b2feb9b6ea4d28019459e33d7254c5f803deb314aa7e35  apps/api/src/aq_uai_api/main.py
++b1cb7864f1ccfccc2406fc1b7d710307fff659ba6d557d2067d0491868250370  apps/api/src/aq_uai_api/main.py
+ d28b820ff6f4567cea077ef6f1f8fc794cc64e19f1458f6ac9a2cae5a55496bf  apps/api/src/aq_uai_api/mdl/__init__.py
+ 2e4e02a142f7cfea6fd137f679ca516c40689b0076c15d52bf5c1649ca9a3db4  apps/api/src/aq_uai_api/mdl/adapters/__init__.py
+ 31d58292e624dc5c7772b3c6a765aa220d3f9b9e92ebc2bc948565710f1f67d9  apps/api/src/aq_uai_api/mdl/adapters/base.py
+@@ -103,6 +107,7 @@
+ b2071648b52673f44f6783d2da9739b63a9b4519652a20f60fa3a77a2377b695  apps/api/tests/integration/test_c1_crt_access.py
+ 052b56de2b5c76254772e9c7e3c2b928d144cef075381ad507e19a97e887992a  apps/api/tests/integration/test_c2_crt_schema.py
+ 9bd974b324bfa99473902088f9466eac8983ae9c7118e5cac84fb61787ebc862  apps/api/tests/integration/test_c3_qta_crt_integration.py
++36d2db230ce4eb2d85e9e1c21a23af7f2158a21393d083b6dbbd93b947766568  apps/api/tests/integration/test_c4_crt_api.py
+ ae7a8a046b2d5429c4a16cba81ea1c3e80c4227ada4c76227934d8a2d59e749f  apps/api/tests/integration/test_m1_mdl_access.py
+ 26b87a634c623cbeb32895c9b7440128fb8eaaa39a819d8dc0adf27fe7dbce7a  apps/api/tests/integration/test_m2_mdl_schema.py
+ 30b794e15dfdc8a898f2e341d9250aaefc9a9bf83b975471410a40a77f307438  apps/api/tests/integration/test_m3_mdl_api.py
+@@ -127,6 +132,7 @@
+ d5b9c9a51f30aa19708eac8b7b1788335d9db221869bbe5b3e22f16c79c2139a  apps/api/tests/live/test_live_provider.py
+ 02fa421b5dc33b870887b4ec01a16aa3b87f628f424eb8e1b03f69bdcb9b0b4e  apps/api/tests/unit/test_c1_contracts.py
+ 836d8229b41b8690bb245b24fb33af270542be6134e4c3a5ddae29467384f062  apps/api/tests/unit/test_c3_balances.py
++fbd01d8cf36d13ef6e506787dd052bf3db626294d18e32dbc9b718f24b1c22ee  apps/api/tests/unit/test_c4_contracts.py
+ 72fb0af5ef8adb9fff508f4f501a972a434dbdb9f2510b68f5957fa08430331d  apps/api/tests/unit/test_config.py
+ af9c7d7b6720fe04ce3d36d2d6fcf3557fa5d7262ff97038ee2900599663eaf1  apps/api/tests/unit/test_demo_provider.py
+ 5657e0138dcbfe6e81f02b25e0faebedf90d9a8185111572df1a0bda36781a1f  apps/api/tests/unit/test_health.py
+@@ -135,8 +141,8 @@
+ 99d3343f6fefab5d514523cf39b0a25f21d238b226226b73ed6c77b070ea72c2  apps/api/tests/unit/test_m3_contracts.py
+ 6d471d418336733f3ef18b49a553b6d85ea66b7976f95fcec51ed16ff2758cba  apps/api/tests/unit/test_m4_egress.py
+ a25021a359e0a1c9da1853f80452d5a291f3a76ace45a9437c28bb1a70050926  apps/api/tests/unit/test_m5_contracts.py
+-2d5dfbba4b063b02205a4142b5b336e114645cff954b51c34ad7060d4848bff9  apps/api/tests/unit/test_q1_contracts.py
+-5d47610db195415645e712e43e4dc7f43db2abecc33438dea3a1752839ddb22d  apps/api/tests/unit/test_q2_contracts.py
++a0aad32a618c2eb9fc04407fe129a121c948b8c9e14189ba8cd01dd43a877634  apps/api/tests/unit/test_q1_contracts.py
++2c613269014fefcf62b6aa07ffa2ed1bd76705e4e4fcd43267edb5cf4d58e3ff  apps/api/tests/unit/test_q2_contracts.py
+ d9b150fa00f9f08de01cf3600ca31c3dc55fd6289766fb06e657b3e511a76c05  apps/api/tests/unit/test_q3_entitlements.py
+ 218c0da6430519ba532feae530a2c26717421f1db4620a0f7af6cf9e4106fb39  apps/api/tests/unit/test_q4_access_reset.py
+ 7579c364dfb9f70b3ddfe88e229147f34bdaa077c6c1b043594f997d3bef0a15  apps/api/tests/unit/test_wp2_audit.py
+@@ -159,13 +165,13 @@
+ 17c421bd3c5a0bfdc0b47bc090c972db25956105deb4b65a777f494e152aeb67  apps/web/shared/base.css
+ a7ff7a0ee829c427e7d77e216ccfcf3ef0b6041a2af46611223de501d00ee31f  apps/web/shared/core.js
+ 96967e69ed7bf028fe462b693982144910caf643b9365f0e2283e3cbffc2a51e  apps/web/shared/dialogs.js
+-c93bb79a203d2b90d9eda5cc4f9e86f088193f587d50132d05dfcef6d3f0d69b  docs/PROJECT_CONTEXT.md
+-ab43caab9386bf17a873baae1b66fd5d41bca23f32260c49abc5e0808c27f4dc  docs/acceptance-matrix.md
++35728c0b3974da7ac706fe31cd7996b7bab2dd37172dcad9d69fab131747933f  docs/PROJECT_CONTEXT.md
++c4292e1e0913995a3d5bc684fdba60997334bae0849b5e450dae4a2b2bf9c89c  docs/acceptance-matrix.md
+ 37b33152746ffe07be95b4fe9567b30c472219b09592a4dda839fef6360f3c59  docs/agents/ANTIGRAVITY_OPERATING_RULES.md
+ b9c1da9ee965da0abb6f34fde91bf8f3613ef4ddcb40ee78158242f35b1acdde  docs/architecture/ADR-0002-phase2-shared-foundation.md
+ 29ccc56b0cb2e989c1e92744d0ec02998b029d0eed2defc38d2529f383622c20  docs/architecture/ADR-0003-mdl.md
+ 51d23ae2ee669e2c23ac4829263a3d50ff3b6f34a9352a10627b641c1bd069b8  docs/architecture/ADR-0004-qta.md
+-8a3b5a00da086755fbfdc0086d417b4dc8464a386f31810957511fa2e421a1d8  docs/architecture/ADR-0005-crt.md
++0be60c8bee16964264d3d09034db1291ad0c31bf9fe2bf0d94ea5cb183bb7a98  docs/architecture/ADR-0005-crt.md
+ 72cf184029409b10a47c6815ecd41b94a02d3a5b1419af0108705f4c7339a207  docs/architecture/BLUEPRINT_v1.md
+ 04e658f8a263aaadb9ffc6aa72690a9d3bbad54a7564fa75ee3746e24cae88cd  docs/architecture/FRONTEND_AUDIT.md
+ 68b51f47eca3ccca9f97481d4ce67aff9d642355a4609946c668ce5ce4873f7d  docs/decisions/ADR-0001-phase0-phase1.md
+@@ -261,11 +267,11 @@
+ fd34ee1f694397e541be479dff68527a4223af0514083934445bdb0886ba80b8  docs/phase4/reports/q6/hashes-after.txt
+ 59db176980099777f493da44085c9bcd33ea367b318928b152500ba806112456  docs/phase4/reports/q6/hashes-before.txt
+ e9abb5e06d80a49a928ab1bb39aed5d20d356cce478a02f370d9756ba168fb24  docs/phase4/reports/q6/mutation-proof.log
+-bba4bfbe269446d75f98136128f803d7bd710911e153a04f9134b33c0a5bb75a  docs/phase5/AGENT_LOG.md
+-5cfd20b67a98f4ab0120813778914d0beb73a38e8c1d1ed679685d6cb98642c0  docs/phase5/CRT_ARCHITECTURE_AND_DECISIONS.md
+-760823c27855aa138a97a3893a839f68f1643ae1df9b91797d67f18882367809  docs/phase5/CRT_IMPLEMENTATION_PLAN.md
++719962e408eff8926478cf9b3bdd25740238e35448d20c201bea7673f8ee040a  docs/phase5/AGENT_LOG.md
++8eb81f3aa5fd367da0028fd5c1e0b0d27216463e69daf17f0ac86e7eff64c51d  docs/phase5/CRT_ARCHITECTURE_AND_DECISIONS.md
++653bf7296f657439eeb33bf14c2a3c377e96465de56efdd8c6047d723f2bcc46  docs/phase5/CRT_IMPLEMENTATION_PLAN.md
+ 7f895c6f6c050ef7fda4c3df3bc3064f830eb8a7518489e02e62e97c6697d877  docs/phase5/CRT_OPEN_DECISIONS.md
+-d6ca07f63c95b253f627ed5932e152486ee5ea945638e870f5029d7cf20acfb6  docs/phase5/CRT_REQUIREMENTS_TRACEABILITY.md
++d372e7558eb10957a27efe1ef0a6de838f25e0020ef667e2ff9c8f2deabb61c1  docs/phase5/CRT_REQUIREMENTS_TRACEABILITY.md
+ 01c106fffb1026f41e26cc3e7e4158d94e0bda2844f68832701f6149d95919bb  docs/phase5/CRT_STAGE_PROMPT.md
+ ed912aa1a93d2d209dd5afe301060d1d010512e34a59daf4d979436a8edbac21  docs/phase5/RUNBOOK.md
+ 75e188252a26998a7e032bd5d1eaee18be7b7292f5b6b79649b5b3076863edc2  docs/phase5/prompts/01_C0_design.md
+@@ -278,6 +284,7 @@
+ 995bdda6b77cd9695cf71d105e7603d794c4003a26ec1a66ff6794721ebcd9c2  docs/phase5/reports/CRT_C1_REPORT.md
+ a92361d85bc686123f1a1b9be48766b752c71581aef848b951abfdf6242fee4d  docs/phase5/reports/CRT_C2_REPORT.md
+ dd567e0153f62cbd2a75088a48da4c136ca8fa8f2d0c0fcaf5ffd824c09e8ca9  docs/phase5/reports/CRT_C3_REPORT.md
++98710077e33f229e1a3de3f3fa6316496c2d58b89fcb5e0673e600c65e8fa3c8  docs/phase5/reports/CRT_C4_REPORT.md
+ 2897af2a8b5089415f7adb4205e386ae2bcdf1b8f60142cc60dc35c48809ce3f  docs/phase5/reports/c0/baseline-gate.log
+ b876d51c25b96d0a1246812435fe41555a4dc1a7ed4ade4a9d10396348f4f92b  docs/phase5/reports/c0/changed-files.txt
+ a58e8ba4515a3c030c9e6e81386f8625ed76e19a22c9b9af80d904aeb3f94b9c  docs/phase5/reports/c0/final-gate.log
+@@ -314,6 +321,13 @@
+ 31d00e00ca70493011315f024b26f0b6ab60aaf50e0907bc840379a63a61a8d4  docs/phase5/reports/c3/hashes-after.txt
+ efb05c9151700c34c00d5e72a4fd81bf45f031dc823e8f6e21077cbacf24aebc  docs/phase5/reports/c3/hashes-before.txt
+ be54ee56a3ca6dfa97b2b610001bc8e4def82ecbc68254ac8dc33e509668d4e6  docs/phase5/reports/c3/mutation-proof.log
++f6b20e8c96012dfd904b861361bc3f9b1c37517f20b9bbdedb526ed7d3871133  docs/phase5/reports/c4/baseline-gate.log
++6f888f54f441055e54b6409c3baa87ebc876255cbcbf83652ac949be808a8432  docs/phase5/reports/c4/final-gate.log
++002827b83b7d4f54d60c74196f2ba3edf7f2278d6aff610a0b81686c2ef365a8  docs/phase5/reports/c4/focused-tests.log
++76559a4447b968bea10eb3acc6e4e93b6832c905ab860fc34852544164083c0a  docs/phase5/reports/c4/git-status-after.txt
++e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  docs/phase5/reports/c4/git-status-before.txt
++6306014f2cbdf44fca2c5d32a49b0879cc8c2afa99a5280d94fa3626ae367574  docs/phase5/reports/c4/hashes-before.txt
++f93d6e4549e5b95c4c6849f6d6feabaef69cf549e0bb59e2f633bb3fb9ee8be2  docs/phase5/reports/c4/mutation-proof.log
+ 16ad51339b7e2a815cdbdb049480c359f0946500f046b1ee125f51ba90672114  docs/prototype/IMPLEMENTATION_STATUS.md
+ 1ceaba4297839c31e718d66501d1f3b1f67fb9eb7e48a6a99ecb08a11e454fa4  docs/prototype/MANUAL_TESTS.md
+ 5eb2a610858828692b7d2cc2c826a879f8368e7bd215624e154ae87d49e9becd  docs/prototype/README_ORIGINAL.md

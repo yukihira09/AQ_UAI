@@ -1,0 +1,20 @@
+ M CLAUDE.md
+ M apps/api/src/aq_uai_api/api/errors.py
+ M apps/api/src/aq_uai_api/main.py
+ M apps/api/tests/unit/test_q1_contracts.py
+ M apps/api/tests/unit/test_q2_contracts.py
+ M docs/PROJECT_CONTEXT.md
+ M docs/acceptance-matrix.md
+ M docs/architecture/ADR-0005-crt.md
+ M docs/phase5/AGENT_LOG.md
+ M docs/phase5/CRT_ARCHITECTURE_AND_DECISIONS.md
+ M docs/phase5/CRT_IMPLEMENTATION_PLAN.md
+ M docs/phase5/CRT_REQUIREMENTS_TRACEABILITY.md
+?? apps/api/src/aq_uai_api/api/v1/crt.py
+?? apps/api/src/aq_uai_api/crt/queries.py
+?? apps/api/src/aq_uai_api/crt/schemas.py
+?? apps/api/src/aq_uai_api/crt/service.py
+?? apps/api/tests/integration/test_c4_crt_api.py
+?? apps/api/tests/unit/test_c4_contracts.py
+?? docs/phase5/reports/CRT_C4_REPORT.md
+?? docs/phase5/reports/c4/
