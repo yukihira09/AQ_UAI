@@ -505,7 +505,7 @@ def record_budget_revision(
         resolved_month = periods.resolve_month(month, context.settings, open_only=True)
         database_lock(db, QTA_BUDGET_NAMESPACE, institution_key(tenant), shared=False)
 
-        allocated = entitlements.allocated_for_month(db, tenant)
+        allocated = entitlements.allocated_for_month(db, tenant, resolved_month)
         if payload.total_limit < allocated:
             raise DomainError(
                 ErrorCode.QTA_BUDGET_BELOW_ALLOCATED,

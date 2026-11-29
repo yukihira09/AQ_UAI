@@ -148,7 +148,7 @@ def test_access_decision_table_order(monkeypatch):
     assert access.check_ai_access(fake_db_no_model, inst_id, uid, mid).reason == "MODEL_UNAVAILABLE"
 
     monkeypatch.setattr(access, "active_suspension_for_user", lambda *_a, **_k: None)
-    monkeypatch.setattr(access.entitlements, "user_model_base_entitlement", lambda *_a: 2000)
+    monkeypatch.setattr(access.entitlements, "user_model_effective_entitlement", lambda *_a: 2000)
     fake_provider = SimpleNamespace(provider_type="EXTERNAL")
     fake_db_ok = SimpleNamespace(
         scalar=lambda _stmt: "ACTIVE",

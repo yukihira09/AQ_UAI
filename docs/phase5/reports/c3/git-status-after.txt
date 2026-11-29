@@ -1,0 +1,21 @@
+bfa074b75df28f67712edb8286b4320cbd04b21f
+ M CLAUDE.md
+ M apps/admin/assets/qta.mjs
+ M apps/api/src/aq_uai_api/qta/access.py
+ M apps/api/src/aq_uai_api/qta/entitlements.py
+ M apps/api/src/aq_uai_api/qta/queries.py
+ M apps/api/src/aq_uai_api/qta/schemas.py
+ M apps/api/src/aq_uai_api/qta/service.py
+ M apps/api/tests/unit/test_q4_access_reset.py
+ M docs/PROJECT_CONTEXT.md
+ M docs/acceptance-matrix.md
+ M docs/architecture/ADR-0005-crt.md
+ M docs/phase5/AGENT_LOG.md
+ M docs/phase5/CRT_ARCHITECTURE_AND_DECISIONS.md
+ M docs/phase5/CRT_IMPLEMENTATION_PLAN.md
+ M docs/phase5/CRT_REQUIREMENTS_TRACEABILITY.md
+?? apps/api/src/aq_uai_api/crt/balances.py
+?? apps/api/tests/integration/test_c3_qta_crt_integration.py
+?? apps/api/tests/unit/test_c3_balances.py
+?? docs/phase5/reports/CRT_C3_REPORT.md
+?? docs/phase5/reports/c3/

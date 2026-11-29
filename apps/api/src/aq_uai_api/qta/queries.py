@@ -340,7 +340,9 @@ def user_entitlements(
     authority.require_permission(P.QTA_READ)
     resolved_month = periods.resolve_month(params.month, settings, open_only=True)
     user = one(db, _scoped_user_query(authority).where(User.id == user_id))
-    computed = entitlements.compute_user_entitlements(db, user.institution_id, user.id)
+    computed = entitlements.compute_user_entitlements(
+        db, user.institution_id, user.id, resolved_month, user_state=user.state
+    )
     return schemas.UserEntitlementsOut(
         user=schemas.QtaUserSummaryOut.model_validate(user),
         month=periods.format_month(resolved_month),
@@ -404,7 +406,7 @@ def budget_for_tenant(
 
     if periods.is_open_month(resolved_month, settings):
         allocation_status: schemas.AllocationStatus = "LIVE"
-        allocated: int | None = entitlements.allocated_for_month(db, tenant)
+        allocated: int | None = entitlements.allocated_for_month(db, tenant, resolved_month)
         if current is not None:
             remaining: int | None = max(0, current.total_limit - allocated)
             over_allocated: int | None = max(0, allocated - current.total_limit)

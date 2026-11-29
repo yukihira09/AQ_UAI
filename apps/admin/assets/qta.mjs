@@ -826,32 +826,55 @@ function openRestoreDialog(context, user) {
 }
 
 function contributionBreakdown(model) {
-  if (!model.contributions || model.contributions.length === 0) {
+  const adjustment = model.individual_adjustment ?? 0;
+  const effective = model.effective_entitlement ?? model.base_entitlement;
+  const contributions = model.contributions ?? [];
+
+  if (contributions.length === 0 && adjustment === 0) {
     return `Không có nhóm đóng góp (${fmtUnits(0)})`;
   }
-  const activeParts = model.contributions
+  const activeParts = contributions
     .filter(c => c.contributes > 0)
     .map(c => `${fmtInt(c.contributes)} (${c.code})`);
-  const formula = activeParts.length > 0
-    ? `${activeParts.join(' + ')} = ${fmtUnits(model.base_entitlement)}`
-    : fmtUnits(model.base_entitlement);
+
+  let formula;
+  if (adjustment === 0) {
+    formula = activeParts.length > 0
+      ? `${activeParts.join(' + ')} = ${fmtUnits(model.base_entitlement)}`
+      : fmtUnits(model.base_entitlement);
+  } else if (adjustment > 0) {
+    const terms = [...activeParts, `${fmtInt(adjustment)} (cấp bổ sung)`];
+    formula = `${terms.join(' + ')} = ${fmtUnits(effective)}`;
+  } else {
+    const baseExpr = activeParts.length > 0 ? activeParts.join(' + ') : `${fmtInt(0)} (nhóm)`;
+    formula = `${baseExpr} − ${fmtInt(Math.abs(adjustment))} (điều chỉnh cá nhân) = ${fmtUnits(effective)}`;
+  }
+
+  const listItems = contributions.map(c => el(
+    'li',
+    {},
+    `${c.code} (${c.name}): `,
+    c.enabled
+      ? fmtUnits(c.contributes)
+      : `${fmtUnits(0)} (quy tắc đang tắt; mức cấu hình ${fmtUnits(c.monthly_limit)})`,
+  ));
+  if (adjustment !== 0) {
+    listItems.push(
+      el(
+        'li',
+        {},
+        adjustment > 0
+          ? `Cấp bổ sung cá nhân trong tháng: +${fmtUnits(adjustment)}`
+          : `Điều chỉnh cá nhân trong tháng: −${fmtUnits(Math.abs(adjustment))}`,
+      ),
+    );
+  }
 
   return el(
     'div',
     {},
     el('div', {}, el('strong', {}, formula)),
-    el(
-      'ul',
-      { class: 'qta-contrib-list' },
-      model.contributions.map(c => el(
-        'li',
-        {},
-        `${c.code} (${c.name}): `,
-        c.enabled
-          ? fmtUnits(c.contributes)
-          : `${fmtUnits(0)} (quy tắc đang tắt; mức cấu hình ${fmtUnits(c.monthly_limit)})`,
-      )),
-    ),
+    listItems.length > 0 && el('ul', { class: 'qta-contrib-list' }, listItems),
   );
 }
 
@@ -951,7 +974,14 @@ function lookupTab(context, manage) {
               badge(providerTypeLabels[m.provider_type] ?? m.provider_type, m.provider_type === 'EXTERNAL' ? 'amber' : 'blue'),
               el('div', { class: 'muted' }, el('code', {}, m.technical_id)),
             ),
-            el('strong', {}, fmtUnits(m.base_entitlement)),
+            (m.individual_adjustment ?? 0) === 0
+              ? el('strong', {}, fmtUnits(m.base_entitlement))
+              : el(
+                'div',
+                {},
+                el('strong', {}, fmtUnits(m.effective_entitlement ?? m.base_entitlement)),
+                el('div', { class: 'muted' }, `Cơ sở: ${fmtUnits(m.base_entitlement)}`),
+              ),
             contributionBreakdown(m),
             m.access.allowed
               ? badge('Được phép', 'green')

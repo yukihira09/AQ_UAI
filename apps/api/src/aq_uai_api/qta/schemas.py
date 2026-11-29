@@ -343,13 +343,15 @@ class GroupContributionOut(Output):
 
 
 class ModelEntitlementOut(Output):
-    """Additive monthly base entitlement and access status for one usable model."""
+    """Additive monthly base entitlement, CRT adjustment, and access status for one usable model."""
 
     model_id: UUID
     display_name: str
     technical_id: str
     provider_type: ProviderType
     base_entitlement: int
+    individual_adjustment: int = 0
+    effective_entitlement: int = 0
     contributions: list[GroupContributionOut]
     access: ModelAccessOut
     actual_consumption: None = None

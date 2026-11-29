@@ -61,3 +61,14 @@ Rules: [operating rules R9](../agents/ANTIGRAVITY_OPERATING_RULES.md#r9-the-agen
 ### Run summary (2026-11-28 · Session 2: C1 + C2)
 - **Stages done:** Pending C0 docs committed locally (`1b6e885`, per PO confirmation `A1`), Stage **C1** (`222df62`, API 591/1 skipped, browser 21), Stage **C2** (committed right after this entry, API 596/1 skipped, browser 21). Both stages `IMPLEMENTED-AWAITING-REVIEW`; zero stops/blocks.
 - **What is next:** PO runs the standard checks (`git log --oneline -4`, `git status --short`, verify `AGENT_LOG.md`) and `git push origin main`, then starts Session 3 ([prompts/04_C3_balances_qta.md](prompts/04_C3_balances_qta.md)) for Stage **C3** (balance engine & QTA integration).
+
+
+## 2026-11-29 · C3 · Gemini 4 Neon · status: IMPLEMENTED-AWAITING-REVIEW
+- Authorized by: PO (`docs/phase5/prompts/04_C3_balances_qta.md` — `# AQ EduUAI — Phase 5 CRT, stage(s) C3. Authorized by the Project Owner. # Commit mode: commit after each stage.`, plus session confirmation `A1`)
+- Base commit: bfa074b   Commit made: local commit created after this entry (`CRT C3: balance engine + QTA entitlement/access integration`)
+- Gate: baseline API 596/1 skipped, browser 21 (reused from C2 final gate per R6.1, zero files changed in between) → final API 613/1 skipped (+17), browser 21; QTA regression: 106 pre-existing QTA tests, 0 failed, 0 removed, 1 edited (`apps/api/tests/unit/test_q4_access_reset.py` L151); 3/3 mutation proofs passed
+- Files: 26 changed in manifest (+ 2 postflight manifest files `hashes-after.txt`, `changed-files.txt`) — see reports/c3/changed-files.txt
+- Decisions: PD-C1..PD-C4 (`PO` 2026-11-28); session PO confirmation `A1` (allow `qta/queries.py` month/user_state plumbing & `test_q4_access_reset.py` L151 mock target); PROV raised: `PROV-C3-1` (non-ACTIVE user lookup keeps truthful `individual_adjustment` while clamping `effective_entitlement = 0`); NEEDS-PO raised: none
+- Deviations / blocked: none (PO-approved allowlist additions `A1` recorded in report §8; `qta/queries.py` also passes `user_state=user.state` to preserve QTA's `lookup_count <= 8` query bound without touching `test_q4_qta_killswitch_reset.py`)
+- Report: reports/CRT_C3_REPORT.md
+- Review status: PENDING

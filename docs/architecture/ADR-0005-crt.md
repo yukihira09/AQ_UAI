@@ -1,7 +1,7 @@
 # ADR-0005 · CRT individual monthly quota grants, revocations, and append-only ledger
 
-**Status:** **Proposed.** Design baseline prepared in Stage C0 (2026-11-28); **`PD-C1..PD-C10`** confirmed by the Project Owner on `2026-11-28` (`PO in chat`, recorded in [CRT_OPEN_DECISIONS.md](../phase5/CRT_OPEN_DECISIONS.md)). Stage **C1** (`0009_crt_access_catalog` RBAC) and Stage **C2** (`0010_crt_ledger` append-only `crt_transactions`, runtime grants & typed audit actions) are implemented and technically verified (awaiting review). No balance engine, CRT API routes, or `#crt` UI exist yet. This ADR stays **Proposed** until formal acceptance is recorded (`0/33`).
-**Date:** 2026-11-28 (Stage C2).
+**Status:** **Proposed.** Design baseline prepared in Stage C0 (2026-11-28); **`PD-C1..PD-C10`** confirmed by the Project Owner on `2026-11-28` (`PO in chat`, recorded in [CRT_OPEN_DECISIONS.md](../phase5/CRT_OPEN_DECISIONS.md)). Stages **C1** (`0009_crt_access_catalog` RBAC), **C2** (`0010_crt_ledger` append-only `crt_transactions`, runtime grants & typed audit actions), and **C3** (`crt/balances.py` stateless balance engine + QTA entitlement/budget/`check_ai_access`/`qta.mjs` integration) are implemented and technically verified (awaiting review). No CRT API routes or `#crt` UI exist yet. This ADR stays **Proposed** until formal acceptance is recorded (`0/33`).
+**Date:** 2026-11-29 (Stage C3).
 **Scope:** CRT only ([AQ-FRD-UAI-CRT-001](../frd/AQ-FRD-UAI-CRT-001.md)). Integrates with Phase 4 QTA exclusively through the Stage C3 balance/allocation seam; Phase 3 MDL remains read-only and unmodified.
 **Detail:** [architecture](../phase5/CRT_ARCHITECTURE_AND_DECISIONS.md) · [decisions](../phase5/CRT_OPEN_DECISIONS.md) · [plan](../phase5/CRT_IMPLEMENTATION_PLAN.md) · [traceability](../phase5/CRT_REQUIREMENTS_TRACEABILITY.md).
 

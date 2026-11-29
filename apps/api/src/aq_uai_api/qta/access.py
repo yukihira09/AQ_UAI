@@ -11,12 +11,13 @@ Implements FR-QTA-040, FR-QTA-041, RULE-QTA-03, PD-Q2, PD-Q3, and reviewer decis
 
 from collections.abc import Collection
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime
 from uuid import UUID
 
 import sqlalchemy as sa
 from sqlalchemy.orm import Session
 
+from aq_uai_api.core.config import Settings, get_settings
 from aq_uai_api.db.identity import User
 from aq_uai_api.mdl.models import MdlModel
 from aq_uai_api.qta import entitlements, periods, schemas
@@ -123,9 +124,10 @@ def evaluate_access_rule(
     model_usable: bool,
     provider_type: str | None,
     active_suspension: QtaSuspension | None,
-    base_entitlement: int,
+    base_entitlement: int = 0,
+    effective_entitlement: int | None = None,
 ) -> AccessDecision:
-    """Single ordered fail-closed decision table (R5, R9, RULE-QTA-03, PD-Q2)."""
+    """Single ordered fail-closed decision table (R5, R9, RULE-QTA-03, PD-Q2, C3)."""
     if not user_exists:
         return AccessDecision(allowed=False, reason="USER_NOT_FOUND", suspension_id=None)
     if user_state != "ACTIVE":
@@ -145,23 +147,30 @@ def evaluate_access_rule(
                 reason="SUSPENDED_PAID_EXTERNAL",
                 suspension_id=active_suspension.id,
             )
-    if base_entitlement <= 0:
+    entitlement = base_entitlement if effective_entitlement is None else effective_entitlement
+    if entitlement <= 0:
         return AccessDecision(allowed=False, reason="NO_ENTITLEMENT", suspension_id=None)
     return AccessDecision(allowed=True, reason=None, suspension_id=None)
 
 
 def check_ai_access(
-    db: Session, institution_id: UUID, user_id: UUID, model_id: UUID
+    db: Session,
+    institution_id: UUID,
+    user_id: UUID,
+    model_id: UUID,
+    *,
+    period_month: date | None = None,
+    settings: Settings | None = None,
 ) -> AccessDecision:
     """Evaluate whether ``user_id`` may invoke ``model_id`` in ``institution_id`` (fail closed).
 
-    Pure read-only evaluation with zero database writes or side effects. Ordered table (R5):
+    Pure read-only evaluation with zero database writes or side effects. Ordered table (R5, C3):
       1. ``USER_NOT_FOUND``          — user missing or belongs to another institution
       2. ``USER_NOT_ACTIVE``         — ``User.state != 'ACTIVE'``
       3. ``MODEL_UNAVAILABLE``       — model missing, other institution, or model/provider inactive (C1)
       4. ``SUSPENDED_ALL_MODELS``    — active suspension with ``scope == 'ALL_MODELS'``
       5. ``SUSPENDED_PAID_EXTERNAL`` — active ``PAID_EXTERNAL_ONLY`` suspension and ``EXTERNAL`` provider
-      6. ``NO_ENTITLEMENT``          — live additive base entitlement for ``(user, model)`` is ``0``
+      6. ``NO_ENTITLEMENT``          — live monthly effective entitlement ``max(0, base + net_crt)`` is ``0``
       7. ``ALLOWED``                 — access permitted
 
     Gateway integration contract: a future AI invocation gateway must call BOTH
@@ -179,7 +188,7 @@ def check_ai_access(
             model_usable=False,
             provider_type=None,
             active_suspension=None,
-            base_entitlement=0,
+            effective_entitlement=0,
         )
     if user_state != "ACTIVE":
         return evaluate_access_rule(
@@ -188,7 +197,7 @@ def check_ai_access(
             model_usable=False,
             provider_type=None,
             active_suspension=None,
-            base_entitlement=0,
+            effective_entitlement=0,
         )
 
     usable_pair = db.execute(
@@ -201,17 +210,24 @@ def check_ai_access(
             model_usable=False,
             provider_type=None,
             active_suspension=None,
-            base_entitlement=0,
+            effective_entitlement=0,
         )
     _, provider = usable_pair
 
     active_susp = active_suspension_for_user(db, institution_id, user_id)
-    base = entitlements.user_model_base_entitlement(db, institution_id, user_id, model_id)
+    resolved_month = (
+        periods.current_month(get_settings() if settings is None else settings)
+        if period_month is None
+        else period_month
+    )
+    effective = entitlements.user_model_effective_entitlement(
+        db, institution_id, user_id, model_id, resolved_month
+    )
     return evaluate_access_rule(
         user_exists=True,
         user_state=user_state,
         model_usable=True,
         provider_type=provider.provider_type,
         active_suspension=active_susp,
-        base_entitlement=base,
+        effective_entitlement=effective,
     )

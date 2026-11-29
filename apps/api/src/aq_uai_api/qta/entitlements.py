@@ -16,14 +16,17 @@ Implements architecture §2.1, PO decisions PD-Q1 & PD-Q5, and carry-over fixes 
 
 from collections import defaultdict
 from dataclasses import dataclass
+from datetime import date
 from uuid import UUID
 
 import sqlalchemy as sa
 from sqlalchemy.orm import Session
 
+from aq_uai_api.core.config import get_settings
+from aq_uai_api.crt import balances
 from aq_uai_api.db.identity import AccountGroup, GroupMembership, User
 from aq_uai_api.mdl.models import MdlModel, MdlProvider
-from aq_uai_api.qta import schemas
+from aq_uai_api.qta import periods, schemas
 from aq_uai_api.qta.models import QtaGroupModelQuota, QtaQuotaGroup
 
 
@@ -143,10 +146,28 @@ def _qualifying_quota_rows(
 def user_model_base_entitlement(
     db: Session, institution_id: UUID, user_id: UUID, model_id: UUID
 ) -> int:
-    """Compute live additive base entitlement for one ``(user, model)`` pair (used by R5 step 6)."""
+    """Compute live additive base entitlement for one ``(user, model)`` pair."""
     qualifying = _qualifying_quota_rows(institution_id, user_id=user_id, model_id=model_id)
     total = db.scalar(sa.select(sa.func.coalesce(sa.func.sum(qualifying.c.monthly_limit), 0)))
     return int(total or 0)
+
+
+def user_model_effective_entitlement(
+    db: Session,
+    institution_id: UUID,
+    user_id: UUID,
+    model_id: UUID,
+    period_month: date | None = None,
+) -> int:
+    """Compute live monthly effective entitlement ``max(0, base + net_crt)`` (used by R5 step 6)."""
+    resolved_month = (
+        periods.current_month(get_settings()) if period_month is None else period_month
+    )
+    base = user_model_base_entitlement(db, institution_id, user_id, model_id)
+    net = balances.active_usable_net_adjustments(
+        db, institution_id, resolved_month, user_id=user_id, model_id=model_id
+    ).get((user_id, model_id), 0)
+    return balances.effective_entitlement(base, net)
 
 
 def _excluded_reason(
@@ -164,18 +185,28 @@ def _excluded_reason(
 
 
 def compute_user_entitlements(
-    db: Session, institution_id: UUID, user_id: UUID
+    db: Session,
+    institution_id: UUID,
+    user_id: UUID,
+    period_month: date | None = None,
+    *,
+    user_state: str | None = None,
 ) -> ComputedEntitlements:
-    """Compute live additive per-model base entitlements, suspension & access for one user."""
+    """Compute live additive base entitlements, CRT monthly adjustment, suspension & access."""
     from aq_uai_api.qta import access
 
-    user_state = db.scalar(
-        sa.select(User.state).where(User.institution_id == institution_id, User.id == user_id)
+    resolved_month = (
+        periods.current_month(get_settings()) if period_month is None else period_month
     )
-    if user_state is None:
-        from aq_uai_api.api.errors import DomainError, ErrorCode
 
-        raise DomainError(ErrorCode.NOT_FOUND)
+    if user_state is None:
+        user_state = db.scalar(
+            sa.select(User.state).where(User.institution_id == institution_id, User.id == user_id)
+        )
+        if user_state is None:
+            from aq_uai_api.api.errors import DomainError, ErrorCode
+
+            raise DomainError(ErrorCode.NOT_FOUND)
 
     active_susp = access.active_suspension_for_user(db, institution_id, user_id)
     suspension_projection = (
@@ -291,10 +322,22 @@ def compute_user_entitlements(
                 )
             )
 
+    net_by_pair = (
+        balances.net_adjustments(db, institution_id, resolved_month, user_id=user_id)
+        if usable_models
+        else {}
+    )
+
     model_items: list[schemas.ModelEntitlementOut] = []
     grand_total = 0
     for model, provider in usable_models:
         base_entitlement = totals_by_model.get(model.id, 0)
+        individual_adjustment = net_by_pair.get((user_id, model.id), 0)
+        effective = (
+            0
+            if user_state != "ACTIVE"
+            else balances.effective_entitlement(base_entitlement, individual_adjustment)
+        )
         grand_total += base_entitlement
         decision = access.evaluate_access_rule(
             user_exists=True,
@@ -302,7 +345,7 @@ def compute_user_entitlements(
             model_usable=True,
             provider_type=provider.provider_type,
             active_suspension=active_susp,
-            base_entitlement=base_entitlement,
+            effective_entitlement=effective,
         )
         model_items.append(
             schemas.ModelEntitlementOut(
@@ -311,6 +354,8 @@ def compute_user_entitlements(
                 technical_id=model.technical_id,
                 provider_type=provider.provider_type,
                 base_entitlement=base_entitlement,
+                individual_adjustment=individual_adjustment,
+                effective_entitlement=effective,
                 contributions=contributions_by_model.get(model.id, []),
                 access=schemas.ModelAccessOut(
                     allowed=decision.allowed,
@@ -328,16 +373,31 @@ def compute_user_entitlements(
     )
 
 
-def allocated_for_month(db: Session, institution_id: UUID) -> int:
-    """Compute live institutional monthly allocation in one SQL aggregate (PD-Q1, C1, C2).
+def allocated_for_month(
+    db: Session, institution_id: UUID, period_month: date | None = None
+) -> int:
+    """Compute live institutional monthly allocation including CRT net adjustments (PD-Q1, PD-C4).
 
-    Sums ``monthly_limit`` from ``_qualifying_quota_rows(institution_id)`` across every
-    ``ACTIVE`` user, active membership, enrolled active group, enabled quota row, and
-    usable MDL model (model and provider active) — expressed in ``đơn vị hạn mức``.
-
-    Phase 5 CRT net grants will join through this function so FR-QTA-011 protects both
-    group base entitlements and ad-hoc individual grants in one place.
+    Aggregates ``max(0, base + net_crt)`` per ``(ACTIVE user, usable model)`` across the union
+    of base-holding pairs (from ``_qualifying_quota_rows``) and CRT-adjusted pairs in
+    ``period_month`` — expressed in ``đơn vị hạn mức``. Both ``FR-QTA-011`` budget checks and
+    ``FR-CRT-013`` grant ceiling checks share this single calculation.
     """
+    resolved_month = (
+        periods.current_month(get_settings()) if period_month is None else period_month
+    )
     qualifying = _qualifying_quota_rows(institution_id)
-    total = db.scalar(sa.select(sa.func.coalesce(sa.func.sum(qualifying.c.monthly_limit), 0)))
-    return int(total or 0)
+    base_rows = db.execute(
+        sa.select(
+            qualifying.c.user_id,
+            qualifying.c.model_id,
+            sa.func.coalesce(sa.func.sum(qualifying.c.monthly_limit), 0),
+        ).group_by(qualifying.c.user_id, qualifying.c.model_id)
+    ).all()
+    base_by_pair = {(uid, mid): int(total or 0) for uid, mid, total in base_rows}
+    crt_by_pair = balances.active_usable_net_adjustments(db, institution_id, resolved_month)
+    all_pairs = set(base_by_pair) | set(crt_by_pair)
+    return sum(
+        balances.effective_entitlement(base_by_pair.get(pair, 0), crt_by_pair.get(pair, 0))
+        for pair in all_pairs
+    )
