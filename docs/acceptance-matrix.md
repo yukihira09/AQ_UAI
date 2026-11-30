@@ -6,7 +6,7 @@
 
 **QTA update (2026-11-27, Q6):** Phase 4 Stages Q0–Q6 (RBAC `0007_qta_access_catalog`, 8-table schema `0008_qta_schema`, PO decisions `PD-Q1..PD-Q6`, `ADR-0004`, Q2–Q4 API/CLI, Q5 `#qta` Admin UI, and Q6 `FR-MDL-020 AC3` populated-QTA isolation proof, `0006 → 0008` populated upgrade, backup/restore rehearsal & [qta-handoff.md](phase4/qta-handoff.md); see [QTA_Q6_REPORT.md](phase4/reports/QTA_Q6_REPORT.md)) are implemented and technically verified via the full `verify_phase2.sh` gate (API: 583 passed, 1 skipped; browser: 21 passed; awaiting Q6 review). Technical verification is not formal acceptance: all 12 `FR-QTA-*` requirements stay **not accepted** (`0/33` total) until Tech Lead / Product Owner sign-off.
 
-**CRT update (2026-11-30, C5):** Policy decisions `PD-C1..PD-C10` are confirmed (`PO`, `2026-11-28`), and Phase 5 Stages **C1** (`0009_crt_access_catalog` RBAC; [CRT_C1_REPORT.md](phase5/reports/CRT_C1_REPORT.md)), **C2** (`0010_crt_ledger` append-only `crt_transactions`, runtime column grants, typed audit; [CRT_C2_REPORT.md](phase5/reports/CRT_C2_REPORT.md)), **C3** (`crt/balances.py` stateless balance engine + QTA integration; [CRT_C3_REPORT.md](phase5/reports/CRT_C3_REPORT.md)), **C4** (`/api/v1/crt` 6-route API, concurrency locks, `request_key` idempotency, UNIT scope; [CRT_C4_REPORT.md](phase5/reports/CRT_C4_REPORT.md)), and **C5** (`#crt` Admin UI, 4 Playwright tests & screenshots; [CRT_C5_REPORT.md](phase5/reports/CRT_C5_REPORT.md)) are implemented and technically verified via `verify_phase2.sh` (API: 627 passed, 1 skipped; browser: 25 passed; 3/3 C5 mutation proofs passed; awaiting review). Stage C6 (isolation, upgrade, backup/restore & handoff) follows next; all 12 `FR-CRT-*` requirements stay **not accepted** (`0/33` total).
+**CRT update (2026-11-30, C6):** Policy decisions `PD-C1..PD-C10` are confirmed (`PO`, `2026-11-28`), and all Phase 5 Must stages **C0–C6** (`0009_crt_access_catalog` RBAC, `0010_crt_ledger` append-only `crt_transactions` + runtime column grants + typed audit, `crt/balances.py` + QTA integration, `/api/v1/crt` 6-route API + concurrency/idempotency, `#crt` Admin UI + Playwright tests/screenshots, and C6 MDL↔CRT isolation, populated `0008 → 0010` upgrade, `pg_dump`/`pg_restore` rehearsal & [crt-handoff.md](phase5/crt-handoff.md); see [CRT_C6_REPORT.md](phase5/reports/CRT_C6_REPORT.md)) are implemented and technically verified via `verify_phase2.sh` (**API: 629 passed, 1 skipped; browser: 26 passed**; awaiting review). `Should` items (`FR-CRT-031`, export, self-view) are deferred per `PD-C9` (optional Stage C7). Technical verification is not formal acceptance: all 33 module requirements stay **not accepted** (`0/33` total) until Tech Lead / Product Owner sign-off.
 
 | FRD | Requirement | Implementation | Evidence |
 | --- | --- | --- | --- |
@@ -14,7 +14,7 @@
 | AQ-FRD-UAI-MDL-001 | FR-MDL-010 | Implemented (Phase 3 M1–M7, 2026-11-26); **not accepted** | Verified (technical): [M7 status](phase3/MDL_REQUIREMENTS_TRACEABILITY.md#m7-acceptance-status-2026-11-26) |
 | AQ-FRD-UAI-MDL-001 | FR-MDL-011 | Implemented (Phase 3 M1–M7, 2026-11-26); **not accepted** | Verified (technical): [M7 status](phase3/MDL_REQUIREMENTS_TRACEABILITY.md#m7-acceptance-status-2026-11-26) |
 | AQ-FRD-UAI-MDL-001 | FR-MDL-012 | Implemented (Phase 3 M1–M7, 2026-11-26); **not accepted** | Verified (technical): [M7 status](phase3/MDL_REQUIREMENTS_TRACEABILITY.md#m7-acceptance-status-2026-11-26) |
-| AQ-FRD-UAI-MDL-001 | FR-MDL-020 | Implemented (Phase 3 M1–M7, 2026-11-26); **not accepted** | AC1–AC2 verified with synthetic demo provider (D15); AC3 verified with populated QTA (Phase 4 Q6 `test_q6_mdl_qta_isolation.py`, CRT awaits Phase 5): [M7 status](phase3/MDL_REQUIREMENTS_TRACEABILITY.md#m7-acceptance-status-2026-11-26) |
+| AQ-FRD-UAI-MDL-001 | FR-MDL-020 | Implemented (Phase 3 M1–M7, 2026-11-26); **not accepted** | AC1–AC2 verified with synthetic demo provider (D15); AC3 verified with populated QTA (`test_q6_mdl_qta_isolation.py`) and populated CRT (`test_c6_mdl_crt_isolation.py`): [M7 status](phase3/MDL_REQUIREMENTS_TRACEABILITY.md#m7-acceptance-status-2026-11-26) |
 | AQ-FRD-UAI-MDL-001 | FR-MDL-021 | Implemented (Phase 3 M1–M7, 2026-11-26); **not accepted** | Verified (technical): [M7 status](phase3/MDL_REQUIREMENTS_TRACEABILITY.md#m7-acceptance-status-2026-11-26) |
 | AQ-FRD-UAI-MDL-001 | FR-MDL-030 | Implemented (Phase 3 M1–M7, 2026-11-26); **not accepted** | Verified (technical): [M7 status](phase3/MDL_REQUIREMENTS_TRACEABILITY.md#m7-acceptance-status-2026-11-26) |
 | AQ-FRD-UAI-MDL-001 | FR-MDL-031 | Implemented (Phase 3 M1–M7, 2026-11-26); **not accepted** | Verified (technical); official criteria external: [M7 status](phase3/MDL_REQUIREMENTS_TRACEABILITY.md#m7-acceptance-status-2026-11-26) |
@@ -31,18 +31,18 @@
 | AQ-FRD-UAI-QTA-001 | FR-QTA-040 | Implemented (Phase 4 Q1–Q6, 2026-11-27); **not accepted** | Verified (technical): [QTA traceability](phase4/QTA_REQUIREMENTS_TRACEABILITY.md) |
 | AQ-FRD-UAI-QTA-001 | FR-QTA-041 | Implemented (Phase 4 Q1–Q6, 2026-11-27); **not accepted** | Verified (technical): [QTA traceability](phase4/QTA_REQUIREMENTS_TRACEABILITY.md) |
 | AQ-FRD-UAI-QTA-001 | FR-QTA-050 | Implemented (Phase 4 Q1–Q6, 2026-11-27); **not accepted** | Verified (technical): [QTA traceability](phase4/QTA_REQUIREMENTS_TRACEABILITY.md) |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-001 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-002 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-010 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-011 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-012 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-013 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-020 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-021 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-022 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-030 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-031 | Not started (Should; deferred per PD-C9) | Planned (optional C7): [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
-| AQ-FRD-UAI-CRT-001 | FR-CRT-040 | Not started (backend); designed in C0 | Planned: [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-001 | Implemented (Phase 5 C1–C6, 2026-11-30); **not accepted** | Verified (technical): [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-002 | Implemented (Phase 5 C1–C6, 2026-11-30); **not accepted** | Verified (technical): [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-010 | Implemented (Phase 5 C1–C6, 2026-11-30); **not accepted** | Verified (technical): [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-011 | Implemented (Phase 5 C1–C6, 2026-11-30); **not accepted** | Verified (technical): [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-012 | Implemented (Phase 5 C1–C6, 2026-11-30); **not accepted** | Verified (technical): [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-013 | Implemented (Phase 5 C1–C6, 2026-11-30); **not accepted** | Verified (technical; `52001` concurrency & UNIT scope): [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-020 | Implemented (Phase 5 C1–C6, 2026-11-30); **not accepted** | Verified (technical): [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-021 | Implemented (Phase 5 C1–C6, 2026-11-30); **not accepted** | Verified (technical; consumption `NOT_INTEGRATED`): [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-022 | Implemented (Phase 5 C1–C6, 2026-11-30); **not accepted** | Verified (technical): [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-030 | Implemented (Phase 5 C1–C6, 2026-11-30); **not accepted** | Verified (technical; INSERT-only DB & restore rehearsal): [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-031 | Deferred (`Should chưa đạt`, `PD-C9`); **not accepted** | Optional Stage C7 if PO authorizes: [CRT handoff](phase5/crt-handoff.md#6-should-items-status-pd-c9--known-limitations) |
+| AQ-FRD-UAI-CRT-001 | FR-CRT-040 | Implemented (Phase 5 C1–C6, 2026-11-30); **not accepted** | Verified (technical; 375 px & DOM banned-word checks): [CRT traceability](phase5/CRT_REQUIREMENTS_TRACEABILITY.md) |
 
 Update this table only when a real backend operation, authorized API, and expected result have been verified. Do not mark an item completed because a screen or simulated localStorage behavior exists.
 

@@ -1,0 +1,15 @@
+ M CLAUDE.md
+ M docs/PROJECT_CONTEXT.md
+ M docs/acceptance-matrix.md
+ M docs/architecture/ADR-0005-crt.md
+ M docs/phase5/AGENT_LOG.md
+ M docs/phase5/CRT_ARCHITECTURE_AND_DECISIONS.md
+ M docs/phase5/CRT_IMPLEMENTATION_PLAN.md
+ M docs/phase5/CRT_REQUIREMENTS_TRACEABILITY.md
+?? BB-TVQLSP-20261117-TIEP_NHAN_GIAO_VIEC_TTS_UAI.pdf
+?? apps/api/tests/integration/test_c6_crt_upgrade.py
+?? apps/api/tests/integration/test_c6_mdl_crt_isolation.py
+?? docs/phase5/crt-handoff.md
+?? docs/phase5/reports/CRT_C6_REPORT.md
+?? docs/phase5/reports/c6/
+?? tests/browser/test_c6_crt_operations.py

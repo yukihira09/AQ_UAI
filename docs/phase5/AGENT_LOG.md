@@ -94,3 +94,27 @@ Rules: [operating rules R9](../agents/ANTIGRAVITY_OPERATING_RULES.md#r9-the-agen
 - Deviations / blocked: none (strictly within C5 allowlist; zero edits to `qta.mjs`, `mdl.mjs`, `ui.mjs`, `apps/web/`, or `apps/api/`)
 - Report: reports/CRT_C5_REPORT.md
 - Review status: PENDING
+
+
+## 2026-11-30 · C6 · Gemini 4 Neon · status: IMPLEMENTED-AWAITING-REVIEW
+- Authorized by: PO (`docs/phase5/prompts/06_C5_C6_ui_and_handoff.md` — `# AQ EduUAI — Phase 5 CRT, stage(s) C5, C6. Authorized by the Project Owner. # Commit mode: commit after each stage.`)
+- Base commit: 2af639f   Commit made: local commit created after this entry (`CRT C6: MDL isolation, 0008->0010 upgrade, restore rehearsal & handoff`)
+- Gate: baseline API 627/1 skipped, browser 25 (reused from C5 final gate per R6.1, zero files changed in between) → final API 629/1 skipped (+2), browser 26 (+1); `alembic check` clean (`0010_crt_ledger`); zero `src/` or `apps/admin/` edits
+- Files: 19 entries in manifest (+ 2 postflight manifest files `hashes-after.txt`, `changed-files.txt`) — see reports/c6/changed-files.txt
+- Decisions: PD-C1..PD-C10 (`PO` 2026-11-28), incl. PD-C9 (`Should chưa đạt` documented in `crt-handoff.md`); PROV raised: none; NEEDS-PO raised: none
+- Deviations / blocked: none (strictly tests & docs only)
+- Report: reports/CRT_C6_REPORT.md
+- Review status: PENDING
+
+### Phase 5 run summary (2026-11-28 → 2026-11-30 · Stages C0–C6)
+- **Baseline (after Phase 4 Q6 review):** API `583 passed, 1 skipped`, browser `21 passed`, Alembic `0008_qta_schema`, formal acceptance `0/33`.
+- **Stage progression (all `IMPLEMENTED-AWAITING-REVIEW`, zero stops/blocks, 14/14 mutation proofs passed across C1–C5):**
+  - **C0** (`1b6e885`): design docs, `PD-C1..PD-C10` confirmed `PO` (`2026-11-28`) — docs only (`verify_frontend_assets.py` PASS).
+  - **C1** (`222df62`): `0009_crt_access_catalog` RBAC — API **`591 passed, 1 skipped`** (`+8`), browser **`21 passed`**, 2/2 mutation proofs.
+  - **C2** (`bfa074b`): `0010_crt_ledger` append-only ledger + column grants + audit — API **`596 passed, 1 skipped`** (`+5`), browser **`21 passed`**, 2/2 mutation proofs.
+  - **C3** (`152c8ec`): `crt/balances.py` + QTA entitlement/budget/`check_ai_access`/`qta.mjs` integration — API **`613 passed, 1 skipped`** (`+17`), browser **`21 passed`**, 3/3 mutation proofs, 106/106 QTA tests green.
+  - **C4** (`bdba381`): `/api/v1/crt` 6-route API, `52001` & account-lock concurrency, `request_key` idempotency, UNIT scope — API **`627 passed, 1 skipped`** (`+14`), browser **`21 passed`**, 4/4 mutation proofs.
+  - **C5** (`2af639f`): `#crt` Admin UI (`crt.mjs`), 4 Playwright tests, 8 screenshots — API **`627 passed, 1 skipped`**, browser **`25 passed`** (`+4`), 3/3 mutation proofs.
+  - **C6** (committed right after this entry): MDL↔CRT isolation, populated `0008 → 0010` upgrade, `pg_dump`/`pg_restore` rehearsal & `crt-handoff.md` — API **`629 passed, 1 skipped`** (`+2`; **`+46`** total), browser **`26 passed`** (`+1`; **`+5`** total).
+- **Formal acceptance:** Remains **`0/33`** in `docs/acceptance-matrix.md`. Optional `Should` items (`FR-CRT-031`, export, self-view) deferred per `PD-C9` (optional Stage C7 if PO authorizes).
+- **What is next:** PO verifies `git log --oneline -8` and `git status --short`, runs `git push origin main`, and invites the reviewer (Claude Code) to **"catch up on Phase 5"** (review C0–C6 reports & run the independent Docker `0008 → 0010` rehearsal).

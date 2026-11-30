@@ -2,27 +2,27 @@
 
 Maps every requirement (`11 Must` + `1 Should` = `12 FRs`, `25 ACs`) and every `RULE-CRT-*` invariant (`5 RULEs`) of [AQ-FRD-UAI-CRT-001](../frd/AQ-FRD-UAI-CRT-001.md) to its Phase 5 stage (**C0–C6**, optional **C7**), planned implementation artifact, and planned verification tests.
 
-**Status (2026-11-30, Stage C5):** Policy decisions `PD-C1..PD-C10` confirmed (`PO`, `2026-11-28`). Stages **C1** (`0009_crt_access_catalog` RBAC), **C2** (`0010_crt_ledger` append-only `crt_transactions`, ORM, column-level runtime grants, typed audit), **C3** (stateless `crt/balances.py` engine + QTA integration), **C4** (`/api/v1/crt` 6-route API, concurrency, idempotency, UNIT scope), and **C5** (`#crt` Admin UI in `apps/admin/assets/crt.mjs`, 4 Playwright tests, 3 UI mutation proofs, 8 screenshots) are implemented and technically verified (awaiting review). Stage **C6** (isolation, upgrade, backup/restore & handoff) follows next; **formal acceptance remains `0/33` in [docs/acceptance-matrix.md](../acceptance-matrix.md).**
+**Status (2026-11-30, Stage C6):** Policy decisions `PD-C1..PD-C10` confirmed (`PO`, `2026-11-28`). All Phase 5 Must stages **C0–C6** (`0009` RBAC, `0010` append-only ledger, `crt/balances.py` + QTA integration, `/api/v1/crt` 6-route API, `#crt` Admin UI, and C6 MDL↔CRT isolation, `0008 → 0010` upgrade, `pg_dump`/`pg_restore` rehearsal & [crt-handoff.md](crt-handoff.md)) are implemented and technically verified (awaiting review). **`Should` items (`FR-CRT-031`, export, self-view) are deferred per `PD-C9` (`Should chưa đạt`); formal acceptance remains `0/33` in [docs/acceptance-matrix.md](../acceptance-matrix.md).**
 
 ---
 
 ## Coverage summary
 
-| FR ID | Title | Priority | ACs | Planned stages | Status (2026-11-30, C5) |
+| FR ID | Title | Priority | ACs | Planned stages | Status (2026-11-30, C6) |
 | --- | --- | --- | ---: | --- | --- |
-| `FR-CRT-001` | Truy cập theo quyền | Must | 2 | C1, C4, C5, C6 | **C1 RBAC, C4 API, & C5 `#crt` UI RBAC/viewer read-only verified** (`test_c1_*`, `test_c4_crt_api.py`, `test_crt.py` + Mutation Proof M1); C6 closure next; not accepted |
-| `FR-CRT-002` | Không dùng mô hình “Nạp credit” | Must | 2 | C4, C5, C6 | **C4 OpenAPI & C5 `#crt` DOM banned-word scan + Grant/Revoke dialogs verified** (`test_c4_contracts.py`, `test_crt.py` + Mutation Proof M3); C6 closure next; not accepted |
-| `FR-CRT-010` | Đối tượng cấp là một người cụ thể | Must | 2 | C2, C4, C5, C6 | **C2 schema, C4 API snapshot, & C5 person picker (`name`, `code`, `unit`) verified** (`test_c2_crt_schema.py`, `test_c4_crt_api.py`, `test_crt.py`); C6 closure next; not accepted |
-| `FR-CRT-011` | Căn cứ pháp lý bắt buộc | Must | 2 | C2, C4, C5, C6 | **C2 schema, C4 API, & C5 mandatory `Số tờ trình / quyết định` dialog check + ledger row verified** (`test_c4_crt_api.py`, `test_crt.py`); C6 closure next; not accepted |
-| `FR-CRT-012` | Hiệu lực trong tháng hiện tại | Must | 2 | C2, C3, C4, C5, C6 | **C2–C4 server-side month & rollover + C5 read-only current-month banner & zero cycle dropdowns verified** (`test_c3_*`, `test_c4_*`, `test_crt.py`); C6 closure next; not accepted |
-| `FR-CRT-013` | Không vượt phần được giao | Must | 2 | C1, C3, C4, C5, C6 | **C1/C3/C4 ceiling (`52001`), UNIT scope, & C5 UI remaining error + UNIT admin own-unit picker/ledger verified** (`test_c4_crt_api.py`, `test_crt.py`); C6 closure next; not accepted |
-| `FR-CRT-020` | Thu hồi gắn một người cụ thể | Must | 2 | C2, C4, C5, C6 | **C2 schema, C4 `revocable_only=true`, & C5 revocation picker excluding zero-balance users verified** (`test_c4_crt_api.py`, `test_crt.py`); C6 closure next; not accepted |
-| `FR-CRT-021` | Tự điền số dư còn lại; cho thu hồi một phần | Must | 3 | C3, C4, C5, C6 | **C3–C4 balance math & concurrency + C5 UI summary, `1300` default pre-fill (+ Mutation Proof M2), `1301` error, & `300` partial revoke -> `1.000` verified** (`test_crt.py`); C6 closure next; not accepted |
-| `FR-CRT-022` | Căn cứ khi thu hồi | Must | 2 | C2, C4, C5, C6 | **C2 schema, C4 API, & C5 mandatory revoke basis check + ledger row verified** (`test_c4_crt_api.py`, `test_crt.py`); C6 closure next; not accepted |
-| `FR-CRT-030` | Giao dịch chỉ ghi thêm | Must | 2 | C2, C3, C4, C5, C6 | **C2 INSERT-only grants, C3–C4 zero mutation verbs, & C5 read-only ledger (zero Edit/Delete, zero `số dư =` input) verified** (`test_crt.py`); C6 restore test next; not accepted |
-| `FR-CRT-031` | Thu hồi khi nghỉ việc / thôi học (Should trên prototype) | Should | 2 | Optional C7 (deferred per `PD-C9`) | Deferred (`PD-C9`, `PO` 2026-11-28); not implemented; not accepted |
-| `FR-CRT-040` | Không fintech / không chu kỳ ngoài tháng | Must | 2 | C2, C4, C5, C6 | **C2 schema, C4 OpenAPI, & C5 `#crt` DOM banned-word/control scan + 375 px layout verified** (`test_c4_contracts.py`, `test_crt.py`); C6 closure next; not accepted |
-| **Total** | **12 requirements (11 Must + 1 Should)** | **11 Must / 1 Should** | **25 ACs** + 5 RULEs | C0–C6 (+ optional C7) | **Stages C1–C5 implemented & technically verified (awaiting review); formal acceptance stays `0/33`** |
+| `FR-CRT-001` | Truy cập theo quyền | Must | 2 | C1, C4, C5, C6 | **Implemented & technically verified (C1, C4, C5, C6)** (`test_c1_*`, `test_c4_crt_api.py`, `test_crt.py`, `test_c6_crt_upgrade.py`); not formally accepted |
+| `FR-CRT-002` | Không dùng mô hình “Nạp credit” | Must | 2 | C4, C5, C6 | **Implemented & technically verified (C4, C5, C6)** (`test_c4_contracts.py`, `test_crt.py`, `test_c6_crt_operations.py`); not formally accepted |
+| `FR-CRT-010` | Đối tượng cấp là một người cụ thể | Must | 2 | C2, C4, C5, C6 | **Implemented & technically verified (C2, C4, C5, C6)** (`test_c2_crt_schema.py`, `test_c4_crt_api.py`, `test_crt.py`); not formally accepted |
+| `FR-CRT-011` | Căn cứ pháp lý bắt buộc | Must | 2 | C2, C4, C5, C6 | **Implemented & technically verified (C2, C4, C5, C6)** (`test_c2_crt_schema.py`, `test_c4_crt_api.py`, `test_crt.py`); not formally accepted |
+| `FR-CRT-012` | Hiệu lực trong tháng hiện tại | Must | 2 | C2, C3, C4, C5, C6 | **Implemented & technically verified (C2–C6)** (`test_c3_*`, `test_c4_*`, `test_crt.py`); not formally accepted |
+| `FR-CRT-013` | Không vượt phần được giao | Must | 2 | C1, C3, C4, C5, C6 | **Implemented & technically verified (C1, C3–C6)** (`test_c4_crt_api.py` incl. 4-thread parallel `52001` & UNIT scope, `test_crt.py`); not formally accepted |
+| `FR-CRT-020` | Thu hồi gắn một người cụ thể | Must | 2 | C2, C4, C5, C6 | **Implemented & technically verified (C2, C4, C5, C6)** (`test_c4_crt_api.py`, `test_crt.py`); not formally accepted |
+| `FR-CRT-021` | Tự điền số dư còn lại; cho thu hồi một phần | Must | 3 | C3, C4, C5, C6 | **Implemented & technically verified (C3–C6)** (`test_c3_*`, `test_c4_crt_api.py` incl. parallel revoke, `test_crt.py` `1300`/`1301`/`300`); not formally accepted |
+| `FR-CRT-022` | Căn cứ khi thu hồi | Must | 2 | C2, C4, C5, C6 | **Implemented & technically verified (C2, C4, C5, C6)** (`test_c4_crt_api.py`, `test_crt.py`); not formally accepted |
+| `FR-CRT-030` | Giao dịch chỉ ghi thêm | Must | 2 | C2, C3, C4, C5, C6 | **Implemented & technically verified (C2–C6)** (`test_c2_crt_schema.py`, `test_c4_contracts.py`, `test_crt.py`, `test_c6_crt_upgrade.py`, `test_c6_crt_operations.py`); not formally accepted |
+| `FR-CRT-031` | Thu hồi khi nghỉ việc / thôi học (Should trên prototype) | Should | 2 | Optional C7 (deferred per `PD-C9`) | **Deferred (`Should chưa đạt`, `PD-C9`, `PO` 2026-11-28)**; optional Stage C7; not accepted |
+| `FR-CRT-040` | Không fintech / không chu kỳ ngoài tháng | Must | 2 | C2, C4, C5, C6 | **Implemented & technically verified (C2, C4, C5, C6)** (`test_c4_contracts.py`, `test_crt.py`, `test_c6_crt_operations.py`); not formally accepted |
+| **Total** | **12 requirements (11 Must + 1 Should)** | **11 Must / 1 Should** | **25 ACs** + 5 RULEs | C0–C6 (+ optional C7) | **All 11 Must FRs implemented & technically verified (C0–C6, awaiting review); 1 Should deferred (`PD-C9`); formal acceptance stays `0/33`** |
 
 ---
 
