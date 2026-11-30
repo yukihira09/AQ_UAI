@@ -1,0 +1,93 @@
+--- docs/phase5/reports/c5/hashes-before.txt	2026-11-30 08:12:47.627711782 +0700
++++ docs/phase5/reports/c5/hashes-after.txt	2026-11-30 09:00:41.048658393 +0700
+@@ -1,13 +1,14 @@
+ 77209b8d520b2307e84ed90ffd435557c7ee3c79ab69faf3ce3a54f911ebeac0  .github/workflows/ci.yml
+ 5729a3ed02d8b2db76fdf71beef8e6a7885ad5ace578366b7f2ed389acc8de7e  .github/workflows/context-snapshot.yml
+ 83985d3af09b091f39ebfb99ce046d5f4cc069934cf120e3a29478ca89d46c11  AGENTS.md
+-53e7cbb97fc4d41fde2336b1c903dd618c32e1c145c183dcc6ca85f588a99842  CLAUDE.md
++4d840cd6e1b4cdfaa23aa1a14afe7ff5433357b045cd783b98d129f25c9df692  CLAUDE.md
+ a33fc2365e4a72c4cd7df5641ca3f9caba19c4a45899a4baa63ade92157f3ba7  README.md
+-9d672a0e423ece07a1afd3c297d7dcdaddd16e9fccf0ae50151c23ea079c11ee  apps/admin/assets/admin.css
+-6bfe7907555b00e7b93614f357efc22e8ebb32a711cffaef32ecb31b4115949e  apps/admin/assets/api.mjs
+-411944fdb94d4427606a1d680865c4c3ff4f8e5cad6310003b04e1c5ec67c0ff  apps/admin/assets/app.mjs
++4f0a63db3e75ce4f1236bab1160f30747e1c2bfc8b13f805cdc13109706a6653  apps/admin/assets/admin.css
++7d5e129ff46015017a78e4cca6a8b499cf9828a514e875f129dd50e942b120f5  apps/admin/assets/api.mjs
++9888af3f1a3c62409a4c7060b6a7d68ee53e1899d51f82ee06d03a81459a608a  apps/admin/assets/app.mjs
++26850439505c9a8f64eac4cfc8a6271e1b0db7b9ef78c07e5a6e0464ea2f41c0  apps/admin/assets/crt.mjs
+ bd05fe7ed4ebf4d2055f865e16dafd49151d22517387e77845d82f6c57070740  apps/admin/assets/mdl.mjs
+-0033976017f321868780e8a6a63725b6596a3caffb98072151007ef9011386a5  apps/admin/assets/pages.mjs
++ae9e7fb4001d77344ed1eca99f0b34f0cfd4ba2a943793f6f43b417559e5b0c2  apps/admin/assets/pages.mjs
+ ae1075400b747d2eef394b63f2537c0f10d9d9b1bac88d9f8236665173a58818  apps/admin/assets/qta.mjs
+ f46d9183837c0916e77fda661a3e47c5fee125b77e480312630c14ec12a07abf  apps/admin/assets/ui.mjs
+ 4b3a1febd0681eb78a41675e5702e35170602573e52bbd236763b8e680f0abea  apps/admin/index.html
+@@ -165,13 +166,13 @@
+ 17c421bd3c5a0bfdc0b47bc090c972db25956105deb4b65a777f494e152aeb67  apps/web/shared/base.css
+ a7ff7a0ee829c427e7d77e216ccfcf3ef0b6041a2af46611223de501d00ee31f  apps/web/shared/core.js
+ 96967e69ed7bf028fe462b693982144910caf643b9365f0e2283e3cbffc2a51e  apps/web/shared/dialogs.js
+-35728c0b3974da7ac706fe31cd7996b7bab2dd37172dcad9d69fab131747933f  docs/PROJECT_CONTEXT.md
+-c4292e1e0913995a3d5bc684fdba60997334bae0849b5e450dae4a2b2bf9c89c  docs/acceptance-matrix.md
++601e783eb9461967a54a00b19cd458a115031f04f48bdb3837b0c3308ecc0c01  docs/PROJECT_CONTEXT.md
++c30a6440d04ba2612298e5e3e6fbaa2efab93294824f72102e1b56f9de7e8832  docs/acceptance-matrix.md
+ 37b33152746ffe07be95b4fe9567b30c472219b09592a4dda839fef6360f3c59  docs/agents/ANTIGRAVITY_OPERATING_RULES.md
+ b9c1da9ee965da0abb6f34fde91bf8f3613ef4ddcb40ee78158242f35b1acdde  docs/architecture/ADR-0002-phase2-shared-foundation.md
+ 29ccc56b0cb2e989c1e92744d0ec02998b029d0eed2defc38d2529f383622c20  docs/architecture/ADR-0003-mdl.md
+ 51d23ae2ee669e2c23ac4829263a3d50ff3b6f34a9352a10627b641c1bd069b8  docs/architecture/ADR-0004-qta.md
+-0be60c8bee16964264d3d09034db1291ad0c31bf9fe2bf0d94ea5cb183bb7a98  docs/architecture/ADR-0005-crt.md
++b20676ac316e7dad9adbe8fa147526984d0debdcedc799727d9232763bbb4e37  docs/architecture/ADR-0005-crt.md
+ 72cf184029409b10a47c6815ecd41b94a02d3a5b1419af0108705f4c7339a207  docs/architecture/BLUEPRINT_v1.md
+ 04e658f8a263aaadb9ffc6aa72690a9d3bbad54a7564fa75ee3746e24cae88cd  docs/architecture/FRONTEND_AUDIT.md
+ 68b51f47eca3ccca9f97481d4ce67aff9d642355a4609946c668ce5ce4873f7d  docs/decisions/ADR-0001-phase0-phase1.md
+@@ -267,11 +268,11 @@
+ fd34ee1f694397e541be479dff68527a4223af0514083934445bdb0886ba80b8  docs/phase4/reports/q6/hashes-after.txt
+ 59db176980099777f493da44085c9bcd33ea367b318928b152500ba806112456  docs/phase4/reports/q6/hashes-before.txt
+ e9abb5e06d80a49a928ab1bb39aed5d20d356cce478a02f370d9756ba168fb24  docs/phase4/reports/q6/mutation-proof.log
+-719962e408eff8926478cf9b3bdd25740238e35448d20c201bea7673f8ee040a  docs/phase5/AGENT_LOG.md
+-8eb81f3aa5fd367da0028fd5c1e0b0d27216463e69daf17f0ac86e7eff64c51d  docs/phase5/CRT_ARCHITECTURE_AND_DECISIONS.md
+-653bf7296f657439eeb33bf14c2a3c377e96465de56efdd8c6047d723f2bcc46  docs/phase5/CRT_IMPLEMENTATION_PLAN.md
++91d1517f965d98d3b412ce353a2643a7c4ea1de88cd7605726149847b9ab1973  docs/phase5/AGENT_LOG.md
++7df7b5a78c1f54671f90a3d2ae36ae772968cd440920eef532101b74cd586eb5  docs/phase5/CRT_ARCHITECTURE_AND_DECISIONS.md
++48e2c075dab3e4d86f404fc4b5f5035dc5137f139e135ee4d6a2a062edefc933  docs/phase5/CRT_IMPLEMENTATION_PLAN.md
+ 7f895c6f6c050ef7fda4c3df3bc3064f830eb8a7518489e02e62e97c6697d877  docs/phase5/CRT_OPEN_DECISIONS.md
+-d372e7558eb10957a27efe1ef0a6de838f25e0020ef667e2ff9c8f2deabb61c1  docs/phase5/CRT_REQUIREMENTS_TRACEABILITY.md
++8cc622178247ab3f09d1e42886013eb6899c4bb4c40031bcf41ca90389632455  docs/phase5/CRT_REQUIREMENTS_TRACEABILITY.md
+ 01c106fffb1026f41e26cc3e7e4158d94e0bda2844f68832701f6149d95919bb  docs/phase5/CRT_STAGE_PROMPT.md
+ ed912aa1a93d2d209dd5afe301060d1d010512e34a59daf4d979436a8edbac21  docs/phase5/RUNBOOK.md
+ 75e188252a26998a7e032bd5d1eaee18be7b7292f5b6b79649b5b3076863edc2  docs/phase5/prompts/01_C0_design.md
+@@ -285,6 +286,7 @@
+ a92361d85bc686123f1a1b9be48766b752c71581aef848b951abfdf6242fee4d  docs/phase5/reports/CRT_C2_REPORT.md
+ dd567e0153f62cbd2a75088a48da4c136ca8fa8f2d0c0fcaf5ffd824c09e8ca9  docs/phase5/reports/CRT_C3_REPORT.md
+ 98710077e33f229e1a3de3f3fa6316496c2d58b89fcb5e0673e600c65e8fa3c8  docs/phase5/reports/CRT_C4_REPORT.md
++489a33ddfdefd7e83384570ed079d5bc39f993e3e5f990a1ac50dab60cea1c9b  docs/phase5/reports/CRT_C5_REPORT.md
+ 2897af2a8b5089415f7adb4205e386ae2bcdf1b8f60142cc60dc35c48809ce3f  docs/phase5/reports/c0/baseline-gate.log
+ b876d51c25b96d0a1246812435fe41555a4dc1a7ed4ade4a9d10396348f4f92b  docs/phase5/reports/c0/changed-files.txt
+ a58e8ba4515a3c030c9e6e81386f8625ed76e19a22c9b9af80d904aeb3f94b9c  docs/phase5/reports/c0/final-gate.log
+@@ -330,6 +332,21 @@
+ 5971bd301ce7d3f721b958548a2a84b72b85bd029a808cb218ef8e4462f27a4d  docs/phase5/reports/c4/hashes-after.txt
+ 6306014f2cbdf44fca2c5d32a49b0879cc8c2afa99a5280d94fa3626ae367574  docs/phase5/reports/c4/hashes-before.txt
+ f93d6e4549e5b95c4c6849f6d6feabaef69cf549e0bb59e2f633bb3fb9ee8be2  docs/phase5/reports/c4/mutation-proof.log
++6f888f54f441055e54b6409c3baa87ebc876255cbcbf83652ac949be808a8432  docs/phase5/reports/c5/baseline-gate.log
++aba77432d49e09c8e63ee158510e46afa76c752a6a7891a36e70cf49b841a93c  docs/phase5/reports/c5/final-gate.log
++afd68e3998e9e5196163d2ab71b07301db58d6fc1e25ae83ae23422d71c180e9  docs/phase5/reports/c5/focused-tests.log
++2f2d2ed8e6a7167215a098a02949a6dea55e824407bfbbd154d48c2f2f54b6bd  docs/phase5/reports/c5/git-status-after.txt
++e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  docs/phase5/reports/c5/git-status-before.txt
++d3a281484ccd29e2fd6326e375e290dfdc27da47a874bc63e2ea4874f64ff74f  docs/phase5/reports/c5/hashes-before.txt
++90432ba3ecca0313eadff517336a93e72a2f5ef513701e32fe0de93900f6aff1  docs/phase5/reports/c5/mutation-proof.log
++a3e3fc291b0e1a72a35af4ce56fcc02d93b3ac5eb7b7ed3b4bbc20434e701cfb  docs/phase5/reports/c5/screenshots/01-crt-admin-ledger.png
++57d775581c736ffb2b58b88c00346ff44dab897d56e65febcde8d4b6946e6407  docs/phase5/reports/c5/screenshots/02-crt-admin-grant-dialog.png
++fc0521c94469cad2af8950e096b30c2d5e0a037b1a2fad96840a283adbfabd85  docs/phase5/reports/c5/screenshots/03-crt-admin-revoke-dialog.png
++bcc7c8c3abc846eabde3bdace1a563f0605c5aa2f2b02b62d40243dc5fde4189  docs/phase5/reports/c5/screenshots/04-crt-admin-balances.png
++d435a314d87722333e996b9ec3f13678011d4c3610c1a6bdfa41dfaaadce07e4  docs/phase5/reports/c5/screenshots/05-crt-unit-admin-ledger.png
++936c2c5061eb515c9b0677663b2a99ed622e6f9926ac5576cc6687026808d4c9  docs/phase5/reports/c5/screenshots/06-crt-unit-admin-balances.png
++42b4b449268c96b54f0b4cb590f4834daa3ee35e8cd061c5792c06bc5a8a039e  docs/phase5/reports/c5/screenshots/07-crt-viewer-readonly.png
++4414aa73a5d559fe080ab9e09370739eb66a23dc255eec724ee99567f684ec72  docs/phase5/reports/c5/screenshots/08-crt-mobile-375px.png
+ 16ad51339b7e2a815cdbdb049480c359f0946500f046b1ee125f51ba90672114  docs/prototype/IMPLEMENTATION_STATUS.md
+ 1ceaba4297839c31e718d66501d1f3b1f67fb9eb7e48a6a99ecb08a11e454fa4  docs/prototype/MANUAL_TESTS.md
+ 5eb2a610858828692b7d2cc2c826a879f8368e7bd215624e154ae87d49e9becd  docs/prototype/README_ORIGINAL.md
+@@ -363,6 +380,7 @@
+ 0324831acae198ee2a78e980ebed829524500128e56ab9351a2245992900655b  tests/browser/conftest.py
+ dddf5f05658b39100b8f4f196492049da35b9f39c52832ac83cd2f45f71920b4  tests/browser/requirements.txt
+ 36066e291cdd2c152e7c75fbaa920ccaca25663ba7b8286849b0ac7b0d8b8fe4  tests/browser/test_admin.py
++49889479e6ce96330ed13550573bb43344670cb5e2b1617b02f0cd2cb3e92593  tests/browser/test_crt.py
+ 71bbd79ddb895fd7b609385f169a46b7ac45db4f337108e6b288ba5cf92f8ac9  tests/browser/test_mdl.py
+ e5341a5be840c342ba9b3fdcd782257b5ba690050a5255f11defdc6e2c7b0c34  tests/browser/test_mdl_operations.py
+ 8edaed0f720540ebd717bab354d680caac40041df95047a03e9348c3540679df  tests/browser/test_operations.py

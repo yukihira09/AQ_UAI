@@ -83,3 +83,14 @@ Rules: [operating rules R9](../agents/ANTIGRAVITY_OPERATING_RULES.md#r9-the-agen
 - Deviations / blocked: none (PO-approved allowlist addition `A1` recorded in report §8; zero edits to `qta/`, `mdl/`, `db/`, `authorization/`, `migrations/`, `apps/admin/`, `apps/web/`)
 - Report: reports/CRT_C4_REPORT.md
 - Review status: PENDING
+
+
+## 2026-11-30 · C5 · Gemini 4 Neon · status: IMPLEMENTED-AWAITING-REVIEW
+- Authorized by: PO (`docs/phase5/prompts/06_C5_C6_ui_and_handoff.md` — `# AQ EduUAI — Phase 5 CRT, stage(s) C5, C6. Authorized by the Project Owner. # Commit mode: commit after each stage.`)
+- Base commit: bdba381   Commit made: local commit created after this entry (`CRT C5: admin UI #crt + browser tests & screenshots`)
+- Gate: baseline API 627/1 skipped, browser 21 (reused from C4 final gate per R6.1, zero files changed in between) → final API 627/1 skipped, browser 25 (+4); 3/3 mutation proofs passed (`M1` unscoped grant button, `M2` revoke amount defaulted to `0`, `M3` `"Nạp credit"` label — all restored byte-identically to SHA256 `26850439505c9a8f64eac4cfc8a6271e1b0db7b9ef78c07e5a6e0464ea2f41c0`)
+- Files: 30 entries in manifest (+ 2 postflight manifest files `hashes-after.txt`, `changed-files.txt`) — see reports/c5/changed-files.txt
+- Decisions: PD-C1..PD-C10 (`PO` 2026-11-28); PROV raised: `PROV-C5-1` (two-tab `#crt` layout `Sổ cái giao dịch` + `Số dư cá nhân`; Grant dialog loads usable models from `GET /crt/users/{id}/balances` so CRT-only admins never need `qta.read`); NEEDS-PO raised: none
+- Deviations / blocked: none (strictly within C5 allowlist; zero edits to `qta.mjs`, `mdl.mjs`, `ui.mjs`, `apps/web/`, or `apps/api/`)
+- Report: reports/CRT_C5_REPORT.md
+- Review status: PENDING

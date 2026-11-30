@@ -20,7 +20,8 @@ export class RequestError extends Error {
 }
 
 // Only the API's allowlisted detail keys: short lists of fixed lowercase identifiers
-// (used_in, reasons) or non-negative safe integers (allocated, deficit for QTA budgets).
+// (used_in, reasons) or non-negative safe integers (allocated, deficit for QTA budgets;
+// remaining, revocable for CRT grant/revocation ceilings).
 // Anything else is ignored, never rendered.
 function safeDetails(details) {
   const result = {};
@@ -30,7 +31,7 @@ function safeDetails(details) {
       result[key] = value;
     }
   }
-  for (const key of ['allocated', 'deficit']) {
+  for (const key of ['allocated', 'deficit', 'remaining', 'revocable']) {
     const value = details?.[key];
     if (typeof value === 'number' && Number.isSafeInteger(value) && value >= 0) {
       result[key] = value;

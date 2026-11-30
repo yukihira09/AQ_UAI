@@ -191,3 +191,13 @@ dialog::backdrop { background: rgb(19 37 61 / 54%); }
   .qta-inline-controls { flex-direction: column; align-items: stretch; }
   .qta-inline-controls .field { min-width: 0; width: 100%; }
 }
+
+/* CRT (#crt) — append-only styles */
+.crt-budget-body { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+.crt-section-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; max-width: 100%; }
+.crt-section-stack > * { min-width: 0; }
+.crt-period-banner { margin: 0; padding: .6rem .85rem; border: 1px solid var(--line); border-radius: .5rem; background: #f3f7fc; color: #1e3a5f; font-size: .92rem; font-weight: 500; }
+.crt-summary-box { border: 1px solid var(--line); border-radius: .55rem; padding: .7rem .85rem; background: #f8fafc; display: grid; gap: .45rem; min-width: 0; }
+.crt-summary-title { margin: 0; font-size: .95rem; }
+.crt-subtext { font-size: .84rem; color: var(--muted); overflow-wrap: anywhere; }
+.crt-balance-detail { min-width: 0; }

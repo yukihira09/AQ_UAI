@@ -1,0 +1,17 @@
+ M CLAUDE.md
+ M apps/admin/assets/admin.css
+ M apps/admin/assets/api.mjs
+ M apps/admin/assets/app.mjs
+ M apps/admin/assets/pages.mjs
+ M docs/PROJECT_CONTEXT.md
+ M docs/acceptance-matrix.md
+ M docs/architecture/ADR-0005-crt.md
+ M docs/phase5/AGENT_LOG.md
+ M docs/phase5/CRT_ARCHITECTURE_AND_DECISIONS.md
+ M docs/phase5/CRT_IMPLEMENTATION_PLAN.md
+ M docs/phase5/CRT_REQUIREMENTS_TRACEABILITY.md
+?? BB-TVQLSP-20261117-TIEP_NHAN_GIAO_VIEC_TTS_UAI.pdf
+?? apps/admin/assets/crt.mjs
+?? docs/phase5/reports/CRT_C5_REPORT.md
+?? docs/phase5/reports/c5/
+?? tests/browser/test_crt.py

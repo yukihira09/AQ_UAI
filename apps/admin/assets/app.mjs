@@ -1,4 +1,5 @@
 import { createClient, RequestError } from './api.mjs';
+import { tabs as crtTabs } from './crt.mjs';
 import { tabs as mdlTabs } from './mdl.mjs';
 import { pageContent, sections } from './pages.mjs';
 import { tabs as qtaTabs } from './qta.mjs';
@@ -138,6 +139,11 @@ function currentRoute() {
     if (extra.length || (id !== undefined && !Object.hasOwn(qtaTabs, id)) ||
       (detail !== undefined && (id !== 'groups' || !uuid.test(detail)))) return [];
     return [route, id, detail];
+  }
+  if (route === 'crt') {
+    // #crt, #crt/<tab>
+    if (rest.length || (id !== undefined && !Object.hasOwn(crtTabs, id))) return [];
+    return [route, id];
   }
   if (!Object.hasOwn(sections, route) || rest.length || (id !== undefined &&
     (!['users', 'units', 'groups', 'audit'].includes(route) || !uuid.test(id)))) return [];

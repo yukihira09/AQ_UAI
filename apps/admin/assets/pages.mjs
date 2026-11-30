@@ -1,4 +1,5 @@
 import { hasScope, permission } from './api.mjs';
+import { crtPage } from './crt.mjs';
 import { mdlPage } from './mdl.mjs';
 import { qtaPage } from './qta.mjs';
 import { actions, badge, button, dateLabel, el, facts, field, formDialog, link, listing, panel, reference, showError } from './ui.mjs';
@@ -31,6 +32,7 @@ const actionsLabel = {
   'qta.group_quota_updated': 'Cập nhật hạn mức nhóm × mô hình', 'qta.user_suspended': 'Cắt / ngưng hạn mức cá nhân',
   'qta.user_restored': 'Khôi phục hạn mức cá nhân', 'qta.monthly_reset_executed': 'Làm mới hạn mức đầu tháng',
   'qta.monthly_reset_scheduled': 'Làm mới hạn mức đầu tháng (tự động)',
+  'crt.granted': 'Cấp bổ sung hạn mức AI', 'crt.revoked': 'Thu hồi hạn mức AI',
 };
 
 const permissions = {
@@ -50,6 +52,7 @@ export const sections = {
   audit: { title: 'Nhật ký', icon: '≡', visible: caps => permission(caps, 'audit.read') },
   mdl: { title: 'Cấu hình Nhà cung cấp & Mô hình AI', icon: '✦', visible: caps => permission(caps, 'mdl.read') },
   qta: { title: 'Hạn mức AI theo Nhóm tài khoản', icon: '◧', visible: caps => hasScope(caps, 'qta.read') },
+  crt: { title: 'Cấp / Thu hồi Hạn mức', icon: '⇅', visible: caps => hasScope(caps, 'crt.read') },
 };
 
 const types = ['STAFF', 'STUDENT'];
@@ -362,6 +365,7 @@ const details = { users: userDetail, units: unitDetail, groups: groupDetail, aud
 export async function pageContent(context, route, id, detail) {
   if (route === 'mdl') return mdlPage(context, id, detail);
   if (route === 'qta') return qtaPage(context, id, detail);
+  if (route === 'crt') return crtPage(context, id);
   if (id && details[route]) return details[route](context, id);
   return pages[route](context);
 }
