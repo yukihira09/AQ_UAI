@@ -252,4 +252,11 @@ QTA regression: 106 pre-existing QTA tests, 0 failed, 0 removed, 1 edited (liste
 
 ## 11. Reviewer notes
 
-<!-- Reserved for reviewer -->
+**Reviewer:** Claude Code · **Date:** 2026-12-01 · **Reviewed at:** `95a2cdc` (whole-phase catch-up review; the reviewer gate and Docker rehearsal results are in the [C6 report §11](CRT_C6_REPORT.md#11-reviewer-response) and the `REVIEWED` entry in [AGENT_LOG.md](../AGENT_LOG.md)).
+
+**Verdict: APPROVED.**
+
+- `allocated_for_month` is now the single calculation behind both the FR-QTA-011 floor and the FR-CRT-013 ceiling (`Σ max(0, base + net)` over ACTIVE users × usable models). This is the right design: QTA budget cuts automatically protect live grants. Verified live in the rehearsal: a budget cut below the allocation that includes CRT returns 409.
+- `check_ai_access` step 6 now uses the effective entitlement, so a grant-only user is allowed and a fully revoked user gets `NO_ENTITLEMENT`.
+- **PROV-C3-1** (a non-ACTIVE user shows the true ledger sum in `individual_adjustment` with `effective = 0`) is accepted.
+- QTA regression: no QTA test was removed. The edit to `test_q4_access_reset.py` adapts to the new keyword argument only.

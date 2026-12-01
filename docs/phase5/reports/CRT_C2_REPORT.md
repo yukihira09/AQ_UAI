@@ -208,4 +208,10 @@ Stage C2 delivers the database-layer and audit-layer enforcement for the CRT led
 
 ## 11. Reviewer response
 
-<!-- Reserved for reviewer -->
+**Reviewer:** Claude Code · **Date:** 2026-12-01 · **Reviewed at:** `95a2cdc` (whole-phase catch-up review; the reviewer gate and Docker rehearsal results are in the [C6 report §11](CRT_C6_REPORT.md#11-reviewer-response) and the `REVIEWED` entry in [AGENT_LOG.md](../AGENT_LOG.md)).
+
+**Verdict: APPROVED.**
+
+- `crt_transactions` has composite tenant FKs, a day-1 `period_month` CHECK, an amount range, trimmed-text CHECKs, a unique `(institution_id, request_key)`, and a write-time beneficiary snapshot. The ORM and the migration match (`alembic check` is clean in the reviewer gate).
+- The append-only guarantee is enforced by PostgreSQL privileges, not only by the API. In the Docker rehearsal the runtime role has table-level `SELECT`, column-level `INSERT` only, and no `UPDATE` on any column, no `DELETE` and no `TRUNCATE` on `crt_transactions`.
+- `downgrade()` refuses deliberately (restore from backup instead). This is consistent with 0008.

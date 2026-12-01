@@ -474,4 +474,11 @@ Target file for all 4 proofs: `apps/api/src/aq_uai_api/crt/service.py` (original
 
 ## 11. Reviewer response
 
-<!-- Reserved for reviewer -->
+**Reviewer:** Claude Code · **Date:** 2026-12-01 · **Reviewed at:** `95a2cdc` (whole-phase catch-up review; the reviewer gate and Docker rehearsal results are in the [C6 report §11](CRT_C6_REPORT.md#11-reviewer-response) and the `REVIEWED` entry in [AGENT_LOG.md](../AGENT_LOG.md)).
+
+**Verdict: APPROVED.**
+
+- **Write path:** protected transaction → account locks → `52001` (grants only) → scope (404) → replay check → eligibility → ceiling/balance → insert → same-transaction audit.
+- **Lock order:** it matches every QTA writer that takes `52001` (`record_budget_revision` also locks accounts first), so there is no deadlock cycle. Revocations correctly skip `52001`, because they can only lower the allocation.
+- **PROV-C4-1** (ledger without `?month` = all months, newest first) and **PROV-C4-2** (scope 404 before replay, replay before balance checks) are accepted. PROV-C4-2 is the correct order for idempotent retries and for preventing scope probing.
+- Audit payloads carry five fields and exclude the free-text `note` (re-verified in the rehearsal: `crt.granted` / `crt.revoked` present).

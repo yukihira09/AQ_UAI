@@ -140,3 +140,20 @@ Rules: [operating rules R9](../agents/ANTIGRAVITY_OPERATING_RULES.md#r9-the-agen
 
 ## 2026-12-01 · BB-DELIVERABLES (AC checklist + short report + reuse direction) · Claude Sonnet · status: DOCS-ONLY-AWAITING-DEV-REVIEW
 - Added docs/handoff/AC_CHECKLIST_AND_REUSE_REPORT.md per BB-TVQLSP 01/BB section IV.6. No code/migration/prototype edits; no acceptance recorded (0/33). Demo noi bo is a human action, not performed.
+
+## 2026-12-01 · REVIEWED (C0–C6 + Carbon review + 3-module handoff) · Claude Code · status: REVIEWED-APPROVED
+- Authorized by: PO ("implement a complete review upon what we've done so far … so that if there're any issues left, we can modify & adapt immediately before we hand the final report to the tech lead")
+- Base commit: 95a2cdc   Commit made: none (PO commits)
+- Gate (reviewer): API 647 passed, 1 skipped; browser 27 passed; alembic check clean; exit 0. Matches the agents' reported numbers.
+- Docker: independent disposable 0008 (5a536a8) → 0010 Compose rehearsal PASS. Details are in CRT_C6_REPORT.md §11; the output is at reports/review/compose-c6-rehearsal.txt; aq-uai-dev untouched.
+- Code verdict: no correctness or security defects found in C1–C5. Lock order is consistent with the QTA writers. All PROV items (CD1–CD6, PROV-C3-1, PROV-C4-1, PROV-C4-2, PROV-C5-1) are accepted. The PD-C5 reading of FR-CRT-013 and the PD-C3 below-base revocation are listed for Tech-lead confirmation.
+- Fixed:
+  - docs/handoff/AC_CHECKLIST.md: wrong FR titles on nearly every row; rewritten from the FRDs.
+  - docs/handoff/AQ_EduUAI_REPORT.md:
+    - FR-QTA-031 misreported as not fully met;
+    - missing disclosure that the identity/permission foundation was built in-project because the framework was unavailable;
+    - added §4.2 FRD interpretation points.
+- Log correction (append-only, so not edited in place): the previous entry names `docs/handoff/AC_CHECKLIST_AND_REUSE_REPORT.md`; the files actually committed in 95a2cdc are `docs/handoff/AC_CHECKLIST.md` and `docs/handoff/AQ_EduUAI_REPORT.md`.
+- Not done: formal acceptance (0/33, Tech lead), internal demo, hosted CI, non-Chromium browsers.
+- Reports: CRT_C0..C6_REPORT.md §11; THREE_MODULE_VERIFICATION_REPORT_FOR_CLAUDE.md §8
+- Review status: REVIEWED

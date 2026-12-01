@@ -194,7 +194,16 @@ All 12 FRs (11 Must + 1 Should, 25 ACs) and 5 `RULE-CRT-*` invariants are mapped
 
 ## 11. Reviewer response
 
-<!-- Reserved for reviewer -->
+**Reviewer:** Claude Code · **Date:** 2026-12-01 · **Reviewed at:** `95a2cdc` (whole-phase catch-up review; the reviewer gate and Docker rehearsal results are in the [C6 report §11](CRT_C6_REPORT.md#11-reviewer-response) and the `REVIEWED` entry in [AGENT_LOG.md](../AGENT_LOG.md)).
+
+**Verdict: APPROVED.**
+
+- The design matches the FRD. PD-C1..PD-C10 carry a verbatim PO record (2026-11-28), and none of them contradicts an FRD sentence.
+- **Rulings on the technical notes:**
+  - **CD1** (underwater deficit) is accepted for prototype scope. It is the direct consequence of PD-C3, which the PO approved, and the FRD asks for full-balance revocation (FR-CRT-021). It is now explained to the Tech lead in `docs/handoff/AQ_EduUAI_REPORT.md` §4.2 (revocation can go below the group base).
+  - **CD2–CD5** are accepted. Each one follows from an approved PD-C and is consistent with QTA.
+  - **CD6** is accepted. The actor-UUID display is a project-wide convention (MDL/QTA/CRT); showing names is optional polish, not an FRD requirement.
+- **Escalation:** the PD-C5 reading of FR-CRT-013 ("sổ người cấp" = the shared school pool, no per-unit sub-budget) is a legitimate interpretation, but the Tech lead may read it differently. It is listed for Tech-lead confirmation in the handoff report §4.2.
 
 ---
 

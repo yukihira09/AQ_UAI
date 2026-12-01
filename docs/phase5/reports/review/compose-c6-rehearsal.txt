@@ -1,0 +1,69 @@
+=== commit 95a2cdc; dev stack image check
+=== stage 1: build + up 0008 tree 5a536a8
+old_up=0
+old_schema=0008_qta_schema
+fakeprov=0
+ Container aq-c6-upgrade-migrate-run-e83fb65e5af1 Creating 
+ Container aq-c6-upgrade-migrate-run-e83fb65e5af1 Created 
+bootstrap ok
+bootstrap=0
+PASS 0008 stack: no CRT routes yet
+PASS connection test PASSED on 0008
+PASS QTA sync on 0008
+PASS QTA quota 1.000 on 0008
+PASS QTA budget 5.000 on 0008
+PASS QTA suspend+restore on 0008
+before_driver=0
+tables_before=31
+=== stage 2: up --build from the committed tree (= scripts/dev-up.sh)
+upgrade_up=0
+new_schema=0010_crt_ledger
+tables_changed_by_upgrade (expect only 0009 catalog seeds + new empty crt_transactions):
+  < permissions rows=9
+  > permissions rows=12
+  < role_permissions rows=13
+  < roles rows=6
+  > role_permissions rows=20
+  > roles rows=9
+  new crt_transactions rows=0
+runtime_role=aq_uai_runtime
+runtime_crt_table_privs=SELECT=true,INSERT=false,UPDATE=false,DELETE=false,TRUNCATE=false
+runtime_crt_column_insert=t
+runtime_crt_column_update=f
+runtime_can_delete_any_qta_table=f
+PASS: rendered Compose config isolates all database credential sets.
+PASS: API and migration containers expose scoped credentials and authenticate.
+verify_live=0
+PASS upgrade: QTA budget 5.000 / allocated 1.000 preserved
+PASS upgrade: lookup base 1.000, adjustment 0, effective 1.000
+PASS upgrade: QTA event history preserved
+PASS foundation admin has no CRT access
+PASS quota admin has no CRT access
+PASS CRT budget mirror 5.000 / 1.000 / 4.000
+PASS grant over remaining -> 409 remaining=4000
+PASS grant +500 -> 201
+PASS same request_key replay -> 200, same row
+PASS QTA lookup effective 1.500 after grant
+PASS QTA allocated 1.500 after grant
+PASS revocable_max 1.500
+PASS revoke over balance -> 409 revocable=1500
+PASS partial revoke 700 -> 201
+PASS CRT budget after revoke: allocated 800 / remaining 4.200
+PASS QTA budget cut below allocated incl. CRT -> 409
+PASS ledger: 2 rows (GRANT, REVOKE)
+PASS no PUT/DELETE on ledger rows
+PASS audit: crt.granted + crt.revoked
+PASS nginx serves crt.mjs as JavaScript
+after_driver=0
+--- scheduled reset CLI (manual reset already recorded this month)
+recorded=1 already=0
+cli=0
+recorded=0 already=1
+cli_repeat=0
+=== second up (must keep 0010, no data change)
+second_up=0
+schema_after_second_up=0010_crt_ledger
+second_up_data_identical=0
+dev_stack_untouched: aq-uai-dev-api-1=Up 2 hours (healthy) aq-uai-dev-demo-provider-1=Up 2 hours (healthy) aq-uai-dev-web-1=Up 2 hours aq-uai-dev-db-1=Up 2 hours (healthy) 
+final_down=0
+script_exit=0

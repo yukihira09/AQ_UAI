@@ -18,7 +18,48 @@ The Project Owner has completed live, end-to-end visual testing across **all thr
    - [AQ-FRD-UAI-QTA-001.md](../../frd/AQ-FRD-UAI-QTA-001.md) (12 FRs)
    - [AQ-FRD-UAI-CRT-001.md](../../frd/AQ-FRD-UAI-CRT-001.md) (12 FRs)
    Specifically verify whether our combined automated + manual test cases **fully satisfy every requirement** in all 3 FRDs, or identify any uncovered edge case, subtle spec mismatch, weak assertion, or missing test.
-3. **Complete Phase 5 formal governance sign-off** — independently review `CRT_C0_REPORT.md` through `CRT_C6_REPORT.md` (and `CRT_MODULE_REVIEW_CARBON.md`), fill `§11. Reviewer response` (`<!-- Reserved for reviewer -->`) in each report, append `REVIEWED` entries to [AGENT_LOG.md](../AGENT_LOG.md), and execute the independent disposable Docker Compose `0008 → 0010` upgrade rehearsal (reserved for the reviewer per Operating Rule R2 & Plan §4 C6).
+3. **Complete Phase 5 formal governance sign-off** — independently review `CRT_C0_REPORT.md` through `CRT_C6_REPORT.md` (and `CRT_MODULE_REVIEW_CARBON.md`), fill `§11. Reviewer response` (`**Reviewer:** Claude Code · **Date:** 2026-12-01 · **Reviewed at:** `95a2cdc`
+
+**Evidence I re-ran myself:**
+- Reviewer gate: API 647 passed, 1 skipped; browser 27 passed; exit 0.
+- Independent Docker rehearsal 0008 → 0010: PASS (see [CRT_C6_REPORT.md §11](CRT_C6_REPORT.md)).
+
+The 26 manual cases are **PO-reported evidence**. I did not re-execute them; they are kept separate from automated evidence.
+
+### Q1 — FRD completeness
+I checked every Must acceptance line in the three FRDs against the code and the test suites. Every one is covered by automated tests, and most also by a manual case. There is no missing Must test. The honest limits are environmental, not test gaps:
+- "không gọi AI được" (FR-QTA-040) is proven at the `check_ai_access` decision only, because there is no AI-call gateway yet;
+- "đã dùng" (FR-CRT-021) is `NOT_INTEGRATED`;
+- FR-MDL-020 is proven against the synthetic HTTPS provider (D15);
+- the FR-MDL-031 legal criteria are external.
+
+These are now stated in the Tech-lead checklist. One correction to §6 of this report: FR-QTA-031 (personal lookup) has **no** consumption requirement and is fully covered. `NOT_INTEGRATED` affects FR-CRT-021 and FR-QTA-040, not FR-QTA-031.
+
+### Q2 — Cross-module integrity
+There is no remaining race or consistency gap within prototype scope:
+- **One allocation function.** `allocated_for_month` is the single source for both the QTA floor and the CRT ceiling, so a QTA cut below the allocation that includes CRT is refused (proven live in Docker).
+- **Lock order.** Grants and QTA budget revisions take the same lock in the same order (accounts → `52001`), so they serialize without a deadlock path.
+- **Revokes** serialize per target via the account lock, and can only lower the allocation.
+- **Deactivated models and disabled users** drop out of the allocation and access computations without any ledger edit.
+- **Suspensions** override effective entitlement (step order in `check_ai_access`).
+- **MDL tests** leave balances unchanged (CRT-3.6 + `test_c6_mdl_crt_isolation.py`).
+
+Known, documented edge: **CD1**. A same-month revocation followed by a drop in the group base leaves a negative adjustment that absorbs later grants that month. This is accepted under PD-C3.
+
+### Q3 — Provisional decisions
+None contradicts an FRD sentence. CD1–CD6, PROV-C3-1, PROV-C4-1, PROV-C4-2 and PROV-C5-1 are accepted. Two **PO-approved** decisions are legitimate FRD interpretations that the Tech lead may read differently, so they are now listed for confirmation in `docs/handoff/AQ_EduUAI_REPORT.md` §4.2:
+- **PD-C5:** the FR-CRT-013 "sổ người cấp" is the shared school pool, with no per-unit budget.
+- **PD-C3:** revocation can go below the group base.
+
+### Q4 — Acceptance readiness
+Technically ready to present for acceptance. **I do not recommend that the PO mark FRs accepted in `docs/acceptance-matrix.md`.** Under the handover (BB-TVQLSP), acceptance belongs to Dev / Tech lead, after the internal demo, which has not happened yet.
+
+Before the demo, fix three things in the handover documents (now done):
+1. The AC checklist titles were wrong for nearly every FR.
+2. The report did not disclose that the account/permission/unit foundation was built in-project instead of taken from the Tech lead's framework.
+3. FR-QTA-031 was misreported.
+
+After the demo, record the Tech lead's decision per FR, keeping FR-CRT-031 as "Should chưa đạt".`) in each report, append `REVIEWED` entries to [AGENT_LOG.md](../AGENT_LOG.md), and execute the independent disposable Docker Compose `0008 → 0010` upgrade rehearsal (reserved for the reviewer per Operating Rule R2 & Plan §4 C6).
 4. **Advise the PO on formal acceptance readiness** — review all open `PROV` decisions (`CD1–CD6`, `PROV-C3-1`, `PROV-C4-1`, `PROV-C4-2`, `PROV-C5-1`) and documented demo/scope boundaries (§6) so the PO / Tech Lead can decide whether to record formal acceptance in [docs/acceptance-matrix.md](../../acceptance-matrix.md).
 
 ---
@@ -158,4 +199,45 @@ When reviewing this package, please explicitly answer each of the following in �
 
 ## 8. Reviewer response (Claude Code)
 
-<!-- Reserved for reviewer -->
+**Reviewer:** Claude Code · **Date:** 2026-12-01 · **Reviewed at:** `95a2cdc`
+
+**Evidence I re-ran myself:**
+- Reviewer gate: API 647 passed, 1 skipped; browser 27 passed; exit 0.
+- Independent Docker rehearsal 0008 → 0010: PASS (see [CRT_C6_REPORT.md §11](CRT_C6_REPORT.md)).
+
+The 26 manual cases are **PO-reported evidence**. I did not re-execute them; they are kept separate from automated evidence.
+
+### Q1 — FRD completeness
+I checked every Must acceptance line in the three FRDs against the code and the test suites. Every one is covered by automated tests, and most also by a manual case. There is no missing Must test. The honest limits are environmental, not test gaps:
+- "không gọi AI được" (FR-QTA-040) is proven at the `check_ai_access` decision only, because there is no AI-call gateway yet;
+- "đã dùng" (FR-CRT-021) is `NOT_INTEGRATED`;
+- FR-MDL-020 is proven against the synthetic HTTPS provider (D15);
+- the FR-MDL-031 legal criteria are external.
+
+These are now stated in the Tech-lead checklist. One correction to §6 of this report: FR-QTA-031 (personal lookup) has **no** consumption requirement and is fully covered. `NOT_INTEGRATED` affects FR-CRT-021 and FR-QTA-040, not FR-QTA-031.
+
+### Q2 — Cross-module integrity
+There is no remaining race or consistency gap within prototype scope:
+- **One allocation function.** `allocated_for_month` is the single source for both the QTA floor and the CRT ceiling, so a QTA cut below the allocation that includes CRT is refused (proven live in Docker).
+- **Lock order.** Grants and QTA budget revisions take the same lock in the same order (accounts → `52001`), so they serialize without a deadlock path.
+- **Revokes** serialize per target via the account lock, and can only lower the allocation.
+- **Deactivated models and disabled users** drop out of the allocation and access computations without any ledger edit.
+- **Suspensions** override effective entitlement (step order in `check_ai_access`).
+- **MDL tests** leave balances unchanged (CRT-3.6 + `test_c6_mdl_crt_isolation.py`).
+
+Known, documented edge: **CD1**. A same-month revocation followed by a drop in the group base leaves a negative adjustment that absorbs later grants that month. This is accepted under PD-C3.
+
+### Q3 — Provisional decisions
+None contradicts an FRD sentence. CD1–CD6, PROV-C3-1, PROV-C4-1, PROV-C4-2 and PROV-C5-1 are accepted. Two **PO-approved** decisions are legitimate FRD interpretations that the Tech lead may read differently, so they are now listed for confirmation in `docs/handoff/AQ_EduUAI_REPORT.md` §4.2:
+- **PD-C5:** the FR-CRT-013 "sổ người cấp" is the shared school pool, with no per-unit budget.
+- **PD-C3:** revocation can go below the group base.
+
+### Q4 — Acceptance readiness
+Technically ready to present for acceptance. **I do not recommend that the PO mark FRs accepted in `docs/acceptance-matrix.md`.** Under the handover (BB-TVQLSP), acceptance belongs to Dev / Tech lead, after the internal demo, which has not happened yet.
+
+Before the demo, fix three things in the handover documents (now done):
+1. The AC checklist titles were wrong for nearly every FR.
+2. The report did not disclose that the account/permission/unit foundation was built in-project instead of taken from the Tech lead's framework.
+3. FR-QTA-031 was misreported.
+
+After the demo, record the Tech lead's decision per FR, keeping FR-CRT-031 as "Should chưa đạt".

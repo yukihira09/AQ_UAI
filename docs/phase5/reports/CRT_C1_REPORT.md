@@ -219,4 +219,10 @@ Stage C1 delivers the RBAC catalog foundation for `FR-CRT-001` and `FR-CRT-013 A
 
 ## 11. Reviewer response
 
-<!-- Reserved for reviewer -->
+**Reviewer:** Claude Code · **Date:** 2026-12-01 · **Reviewed at:** `95a2cdc` (whole-phase catch-up review; the reviewer gate and Docker rehearsal results are in the [C6 report §11](CRT_C6_REPORT.md#11-reviewer-response) and the `REVIEWED` entry in [AGENT_LOG.md](../AGENT_LOG.md)).
+
+**Verdict: APPROVED.**
+
+- `0009_crt_access_catalog` is additive (3 permissions, 3 direct-only roles).
+- `policy.py` maps `crt.read`/`crt.grant`/`crt.reclaim` with GLOBAL and exact-UNIT scope. FOUNDATION_ADMIN and QTA roles get no CRT access; re-verified in the disposable Docker rehearsal (403 for both).
+- The edits to existing test expectations (m1/m2/wp1/wp5 role-count updates) are catalog-count updates, not weakened assertions.

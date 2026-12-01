@@ -156,4 +156,44 @@ All 11 Must FRs of `AQ-FRD-UAI-CRT-001` plus `FR-MDL-020 AC3` are now covered en
 
 ## 11. Reviewer response
 
-<!-- Reserved for reviewer -->
+**Reviewer:** Claude Code · **Date:** 2026-12-01 · **Reviewed at:** `95a2cdc`
+
+**Verdict: APPROVED. Phase 5 CRT is technically closed. Formal acceptance stays 0/33.**
+
+**Reviewer gate** (`scripts/verify_phase2.sh`, disposable PostgreSQL 18, on the committed tree at `95a2cdc`):
+- static checks and `alembic check` passed;
+- API **647 passed, 1 skipped**; browser **27 passed**; exit 0.
+
+These numbers match the agents' reported final gate (C6 629/26, plus Carbon's review suites +18/+1).
+
+**Independent disposable Docker Compose rehearsal, 0008 → 0010.** Script and output: `docs/phase5/reports/review/compose-c6-rehearsal.txt`.
+- **Setup:** project `aq-c6-upgrade`, synthetic secrets. The 0008 tree (`5a536a8`) was built, then upgraded with `up --build` from HEAD (the `scripts/dev-up.sh` path). The developer's `aq-uai-dev` stack was untouched (still up, same uptime).
+- **0008 seeding:**
+  - directory, a SYSTEM group with a member, and an INTERNAL provider and model (connection test PASSED);
+  - QTA sync, a quota of 1.000, a budget of 5.000, and a suspend + restore.
+- **Upgrade:**
+  - The schema moves to `0010_crt_ledger`.
+  - The only changed rows are the 0009 catalog seeds (roles 6→9, permissions 9→12, role_permissions 13→20), plus a new, empty `crt_transactions`.
+  - Every other table is byte-identical by md5 fingerprint.
+  - Runtime role on `crt_transactions`: table `SELECT`, column-level `INSERT` only, no `UPDATE`/`DELETE`/`TRUNCATE`.
+  - `verify_wp2_compose.py --live` passed.
+- **After the upgrade:** 20/20 API checks passed:
+  - QTA data and lookup are preserved (effective 1.000);
+  - FOUNDATION_ADMIN and AI_QUOTA_ADMIN get 403 on `/crt`;
+  - CRT budget mirror 5.000/1.000/4.000;
+  - a grant of 4.001 → 409 `remaining=4000`; +500 → 201; replay with the same key → 200 and the same row;
+  - QTA lookup effective 1.500 and allocated 1.500;
+  - revoke 1.501 → 409 `revocable=1500`; revoke 700 → 201;
+  - allocated 800 / remaining 4.200;
+  - a QTA budget cut to 799 → 409;
+  - ledger with 2 rows, DELETE → 404/405, audit `crt.granted`/`crt.revoked` present, nginx serves `crt.mjs`.
+- **Scheduled reset CLI:** records once, then reports already-recorded.
+- **Second `up`:** schema still 0010, data identical. Teardown `down -v` succeeded.
+
+**C6 content:**
+- MDL↔CRT isolation, the populated upgrade test, the backup/restore rehearsal and `crt-handoff.md` are accurate.
+- No new PROV decisions.
+
+**Review findings outside the code** (fixed by the reviewer):
+- `docs/handoff/AC_CHECKLIST.md` listed wrong FR titles for nearly every row in all three modules (e.g. FR-CRT-011 shown as "Thu hồi"). It was rewritten from the FRD headings.
+- `docs/handoff/AQ_EduUAI_REPORT.md` wrongly marked FR-QTA-031 as not fully met (it has no consumption requirement), and did not disclose that the in-project identity/permission foundation replaces the Tech lead's framework. Both were corrected, and §4.2 now lists the interpretation points the Tech lead must confirm.

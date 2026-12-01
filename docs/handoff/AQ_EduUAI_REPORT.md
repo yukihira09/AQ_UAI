@@ -10,9 +10,11 @@
 
 ## 1. Tóm tắt
 
-Ba menu thuộc nhóm Quản lý AI & Chi phí đã được xây dựng trên prototype do PO cung cấp và vận hành được trên môi trường chạy thử. Từng chức năng đã được thao tác thử theo kịch bản bám sát FRD, đồng thời dự án có bộ kiểm thử tự động đi kèm. Trong quá trình kiểm chứng chưa ghi nhận lỗi nào ảnh hưởng đến yêu cầu của FRD.
+Ba menu thuộc nhóm Quản lý AI & Chi phí đã được xây dựng và vận hành được trên môi trường chạy thử. Từng chức năng đã được thao tác thử theo kịch bản bám sát FRD, đồng thời dự án có bộ kiểm thử tự động đi kèm. Trong quá trình kiểm chứng chưa ghi nhận lỗi nào ảnh hưởng đến yêu cầu của FRD.
 
-Việc nghiệm thu thuộc thẩm quyền của Dev nên chưa có hạng mục nào được tự đánh dấu là đạt. Hai điểm chưa đạt trọn vẹn, gồm đo mức tiêu thụ AI thực tế và thử với nhà cung cấp AI thật, được nêu tại mục 4.
+**Khác biệt so với biên bản giao việc:** biên bản dự kiến xây dựng trên framework sản phẩm và giữ nguyên các phần Quản lý tài khoản & phân quyền, Cấu hình hệ thống, Danh mục đơn vị của framework. Trong thời gian thực hiện, framework chưa sẵn sàng để sử dụng. Vì vậy dự án tự xây phần nền tối thiểu (đăng nhập, tài khoản, đơn vị, nhóm tài khoản, vai trò và phân quyền, nhật ký thao tác) để ba menu chạy được độc lập. Phần nền này là **tạm thời** và dự kiến được thay bằng phần tương ứng của framework khi tích hợp (mục 5). Ba menu chỉ phụ thuộc vào phần nền qua một số điểm rõ ràng: người dùng, đơn vị, nhóm và quyền.
+
+Việc nghiệm thu thuộc thẩm quyền của Dev nên chưa có hạng mục nào được tự đánh dấu là đạt. Các điểm chưa đạt trọn vẹn và các điểm diễn giải FRD cần Dev xác nhận được nêu tại mục 4.
 
 | Menu | FRD | Chức năng chính |
 |---|---|---|
@@ -32,7 +34,9 @@ Các công nghệ cốt lõi được nêu để Tech lead đánh giá mức tư
 | Giao diện quản trị | JavaScript thuần, không dùng framework giao diện |
 | Chạy thử | Docker Compose |
 
-Điểm đáng lưu ý cho việc tích hợp: phần xử lý nghiệp vụ và giao diện giao tiếp hoàn toàn qua API. Nếu framework sản phẩm dùng công nghệ giao diện khác, có thể làm lại giao diện mà không ảnh hưởng đến phần nghiệp vụ.
+Điểm đáng lưu ý cho việc tích hợp:
+- Phần xử lý nghiệp vụ và giao diện giao tiếp hoàn toàn qua API. Nếu framework sản phẩm dùng công nghệ giao diện khác, có thể làm lại giao diện mà không ảnh hưởng đến phần nghiệp vụ.
+- Cơ sở dữ liệu dùng một số tính năng riêng của PostgreSQL, ví dụ khóa giao dịch và phân quyền theo từng cột để bảo đảm sổ cái chỉ ghi thêm. Nếu framework dùng hệ quản trị cơ sở dữ liệu khác, nên giữ EduUAI với PostgreSQL riêng (phương án A, mục 5.3).
 
 ## 3. Cách thức kiểm chứng
 
@@ -40,14 +44,29 @@ Các công nghệ cốt lõi được nêu để Tech lead đánh giá mức tư
 - **Kiểm thử tự động:** bộ kiểm thử đi kèm dự án, tập trung vào những điểm khó quan sát trực tiếp như thao tác đồng thời, phân quyền và bảo mật bí mật kết nối. Toàn bộ đạt yêu cầu, trừ một bài kiểm thử với nhà cung cấp AI thật được chủ động bỏ qua (xem mục 4).
 - **Nhà cung cấp AI:** do chưa thử với nhà cung cấp thật có tính phí, luồng kết nối được kiểm tra qua một dịch vụ AI giả lập chạy trên HTTPS.
 
-## 4. Các điểm chưa đạt trọn vẹn
+## 4. Các điểm chưa đạt trọn vẹn và điểm cần Dev xác nhận
 
-1. **Chưa đo được mức tiêu thụ AI thực tế.** Hiện chưa có luồng nào gọi AI để trừ hạn mức, nên số liệu "đã sử dụng" chưa có và giao diện ghi rõ "chưa tích hợp". Do đó FR-QTA-031 và một phần FR-CRT-021 chưa đạt trọn vẹn.
+### 4.1 Các điểm chưa đạt trọn vẹn
+
+1. **Chưa đo được mức tiêu thụ AI thực tế.** Hiện chưa có luồng nào gọi AI để trừ hạn mức, nên số liệu "đã dùng" chưa có và giao diện ghi rõ "chưa tích hợp". Điều này ảnh hưởng tới hai yêu cầu:
+   - FR-CRT-021: số dư tối đa có thể thu hồi chưa trừ phần đã dùng.
+   - FR-QTA-040: việc "không gọi AI được khi bị cắt" mới được kiểm chứng ở bước kiểm tra quyền truy cập.
 2. **Chưa có quy đổi token/credit.** FRD không quy định nên không tự đặt ra; hệ thống chỉ sử dụng "đơn vị hạn mức".
 3. **Chưa thử với nhà cung cấp AI thật.** Việc này cần tài khoản nhà cung cấp và chi phí thực tế.
 4. **Một số yêu cầu mức "Should" chưa thực hiện:** FR-CRT-031, xuất dữ liệu ra file, và chức năng người dùng tự xem số dư của mình.
 5. **Làm mới hạn mức đầu tháng** cần máy chủ có lịch chạy định kỳ. Hướng dẫn thiết lập đã được viết nhưng chưa triển khai.
-6. **Tiêu chí thẩm định nhà cung cấp** (FR-MDL-031) do bên ngoài ban hành; hệ thống chỉ ghi nhận kết quả.
+6. **Tiêu chí phân loại rủi ro mô hình** (FR-MDL-031) theo văn bản pháp luật do nhà trường áp dụng chưa được cung cấp; hệ thống chỉ ghi nhận mức rủi ro.
+
+### 4.2 Các điểm diễn giải FRD cần Dev xác nhận
+
+FRD để ngỏ một số chi tiết. Dự án đã chọn cách hiểu dưới đây và ghi rõ để Dev xác nhận hoặc điều chỉnh:
+
+| Yêu cầu | Cách hiểu đã áp dụng | Phương án khác |
+|---|---|---|
+| FR-CRT-013 "phần còn được phân bổ / còn của sổ người cấp" | Mọi người cấp, kể cả trưởng đơn vị, dùng chung **phần còn lại của tổng hạn mức toàn trường** (menu QTA). Trưởng đơn vị chỉ cấp được cho người trong đơn vị mình | Giao hạn mức riêng cho từng đơn vị (cần bổ sung quy tắc chia hạn mức theo đơn vị) |
+| FR-CRT-021 "mặc định bằng toàn bộ số dư còn lại" | Số dư gồm cả hạn mức cơ sở theo nhóm, nên thu hồi có thể giảm xuống dưới mức nhóm của người đó trong tháng | Chỉ cho thu hồi phần đã cấp bổ sung |
+| Đơn vị tính (FR-CRT-002) | Một đơn vị chung là "đơn vị hạn mức", tính riêng theo từng người × từng mô hình; không quy đổi sang token / tiền | Quy đổi theo quy định do nhà trường ban hành |
+| Mốc "tháng" (FR-CRT-012, FR-QTA-032) | Tháng dương lịch theo giờ Việt Nam; làm mới lúc 00:00 ngày 01 | — |
 
 ## 5. Hướng tái sử dụng khung cho các dự án đang vận hành
 
@@ -65,7 +84,7 @@ Theo biên bản, việc tích hợp là bước sau và nằm ngoài phạm vi 
 |---|---|---|
 | 1 | Mở bước kiểm tra quyền truy cập thành API để các dự án khác gọi (hiện mới dùng nội bộ) | Không |
 | 2 | Dựng cổng AI dùng chung: dự án hỏi quyền rồi mới gọi AI qua cổng | Bước 1 |
-| 3 | Ánh xạ tài khoản của dự án vào tài khoản và nhóm của EduUAI | Tech lead chốt cách đăng nhập và đồng bộ danh bạ |
+| 3 | Thay phần nền tạm thời (đăng nhập, tài khoản, đơn vị, nhóm, phân quyền) bằng của framework: dùng đăng nhập chung và đồng bộ người dùng, đơn vị, nhóm từ framework sang EduUAI | Tech lead chốt cách đăng nhập và nguồn danh bạ chuẩn |
 | 4 | Ghi nhận mức tiêu thụ thực tế vào hạn mức | Thống nhất đơn vị đo và cách quy đổi |
 | 5 | Nhúng 3 menu vào giao diện chung của framework | Phụ thuộc framework giao diện của sản phẩm |
 

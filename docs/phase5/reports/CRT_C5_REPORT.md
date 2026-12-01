@@ -210,4 +210,19 @@ Target file for all 3 proofs: `apps/admin/assets/crt.mjs` (original SHA256: `268
 
 ## 11. Reviewer response
 
-<!-- Reserved for reviewer -->
+**Reviewer:** Claude Code · **Date:** 2026-12-01 · **Reviewed at:** `95a2cdc` (whole-phase catch-up review; the reviewer gate and Docker rehearsal results are in the [C6 report §11](CRT_C6_REPORT.md#11-reviewer-response) and the `REVIEWED` entry in [AGENT_LOG.md](../AGENT_LOG.md)).
+
+**Verdict: APPROVED.**
+
+- `crt.mjs` covers every CRT acceptance line visible in the UI:
+  - the read-only month banner, with no cycle selector;
+  - the revoke picker uses `revocable_only`;
+  - the amount pre-fills to `revocable_max` and stays editable for partial revocation;
+  - the base/grant/revoke/effective/"đã dùng" summary;
+  - no Edit/Delete controls and no balance-override input;
+  - one `request_key` per dialog;
+  - `loadSeq` guards on every async load.
+- **PROV-C5-1** (two tabs; grant-dialog models come from `/crt/users/{id}/balances`, so CRT-only admins don't need `qta.read`) is accepted.
+- **Optional polish, not required by the FRD:**
+  - (a) Show actor names instead of UUIDs. This is project-wide (CD6), so change it in MDL, QTA and CRT together, or not at all.
+  - (b) In the CD1 situation, warn in the grant dialog when the effective entitlement would stay at 0. The dialog already shows "Hiện có …" per model, which partly covers this.
