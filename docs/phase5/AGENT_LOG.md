@@ -128,3 +128,15 @@ Rules: [operating rules R9](../agents/ANTIGRAVITY_OPERATING_RULES.md#r9-the-agen
 - Audit verdict: 0 critical/major issues across Neon's C0–C6 implementation; closed two test-coverage seams (`M-OBS-1` live Chromium `#crt ↔ #qta/lookup ↔ #audit` E2E flow from C3 §9; `M-OBS-2` direct DB-free unit coverage of C2 ORM, C4 `_matches_replay`/`_require_eligible_target`, and C5 static JS contracts) and recorded 3 informational notes (`M-OBS-3..5`)
 - Report: reports/CRT_MODULE_REVIEW_CARBON.md
 - Review status: INTERIM-VERIFIED (formal Claude Code sign-off & Docker rehearsal pending)
+
+
+## 2026-12-01 · MANUAL-E2E-HANDOFF (MDL + QTA + CRT) · Gemini 4 Neon · status: PO-MANUAL-VERIFIED-AWAITING-CLAUDE-AUDIT
+- Authorized by: PO ("we have officially finished and verified all test cases for all 3 modules. Now i want you to implement and write a specific & detailed report for Claude to review it later.")
+- Base commit: b30779f   Commit made: none (uncommitted report only; PO commits/pushes)
+- Manual verification: 26/26 live visual scenarios passed by PO on local `aq-uai-dev` (`bash scripts/dev-up.sh --demo-provider`, Alembic `0010_crt_ledger`) across `MDL-1.1..1.9`, `QTA-2.1..2.8`, and `CRT-3.1..3.9` (including live `2026-11-30 -> 2026-12-01` Day-1 rollover); automated gate baseline remains API `647 passed, 1 skipped`, browser `27 passed`
+- Formal acceptance: Unchanged at `0/33` in `docs/acceptance-matrix.md`; `CRT_C0..C6_REPORT.md` §11 left untouched for Claude Code
+- Report: reports/THREE_MODULE_VERIFICATION_REPORT_FOR_CLAUDE.md
+- Review status: PENDING (requested deep Claude Code audit of all 3 modules' test cases vs all 3 FRDs + Phase 5 §11 sign-off + Docker `0008->0010` rehearsal)
+
+## 2026-12-01 · BB-DELIVERABLES (AC checklist + short report + reuse direction) · Claude Sonnet · status: DOCS-ONLY-AWAITING-DEV-REVIEW
+- Added docs/handoff/AC_CHECKLIST_AND_REUSE_REPORT.md per BB-TVQLSP 01/BB section IV.6. No code/migration/prototype edits; no acceptance recorded (0/33). Demo noi bo is a human action, not performed.
